@@ -1,0 +1,10 @@
+description: "Cardinal types for Swift — non-negative counts with policy-aware arithmetic and phantom-tagged variants."
+topics:
+  - primitives
+  - cardinal
+  - type-safety
+  - data-structures
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
