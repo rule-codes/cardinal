@@ -1,10 +1,11 @@
-import struct Cardinal.Cardinal
 import Addition
-import Subtraction
-import struct Property.Property
 import Cardinal
 import Property
+import Subtraction
 import Testing
+
+import struct Cardinal.Cardinal
+import struct Property.Property
 
 enum `Cardinal Property Tests` {}
 
@@ -70,4 +71,3 @@ extension `Cardinal Property Tests` {
         }
     }
 }
-

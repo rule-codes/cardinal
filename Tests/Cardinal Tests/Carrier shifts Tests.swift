@@ -122,4 +122,3 @@ private func perform<Value: FixedWidthInteger>(
     }
     return raw
 }
-

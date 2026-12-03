@@ -207,4 +207,3 @@ private func performMemory(_ operation: String, count: Cardinal) {
         }
     }
 }
-

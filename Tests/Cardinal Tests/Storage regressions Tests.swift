@@ -89,4 +89,3 @@ extension RecordingCollection {
         values.replaceSubrange(subrange, with: newElements)
     }
 }
-

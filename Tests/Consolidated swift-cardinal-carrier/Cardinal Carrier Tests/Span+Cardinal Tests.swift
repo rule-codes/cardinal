@@ -1,7 +1,6 @@
-import Testing
-
 import Cardinal
 import Carrier
+import Testing
 
 enum `Span+Cardinal Tests` {}
 
@@ -75,4 +74,3 @@ extension `Span+Cardinal Tests`.`Cardinal span compatibility` {
         }
     }
 }
-

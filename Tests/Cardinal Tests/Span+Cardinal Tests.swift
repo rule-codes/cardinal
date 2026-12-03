@@ -1,6 +1,5 @@
-import Testing
-
 import Cardinal
+import Testing
 
 enum `Span+Cardinal Tests` {}
 
@@ -88,4 +87,3 @@ extension `Span+Cardinal Tests`.`Spans preserve typed Cardinal counts through co
         }
     }
 }
-
