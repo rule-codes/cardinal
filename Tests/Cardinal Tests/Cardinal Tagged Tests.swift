@@ -1,15 +1,13 @@
-#if Tagged
-    import Cardinal
-    import Tagged
-    import Testing
+import Cardinal
+import Tagged
+import Testing
 
-    private enum UserCount {}
+private enum UserCount {}
 
-    @Test
-    func `tagged cardinal preserves its domain and count`() throws(Cardinal.Error) {
-        let users = try Tagged::Tagged<UserCount, Cardinal>(5)
-        let increment = Tagged::Tagged<UserCount, Cardinal>(3 as UInt)
-        #expect(try users.add.exact(increment).underlying == Cardinal(8 as UInt))
-    }
+@Test
+func `tagged cardinal preserves its domain and count`() throws(Cardinal.Error) {
+    let users = try Tagged::Tagged<UserCount, Cardinal>(5 as Int)
+    let increment = Tagged::Tagged<UserCount, Cardinal>(3 as UInt)
+    #expect(try users.add.exact(increment).underlying == Cardinal(8 as UInt))
+}
 
-#endif
