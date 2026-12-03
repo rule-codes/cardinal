@@ -19,11 +19,7 @@ let package = Package(
         ),
         .library(name: "Cardinal Test Support", targets: ["Cardinal Test Support"]),
     ],
-    traits: [
-        .trait(name: "Algebra", description: "Algebra integration")
-    ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
 
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
         .package(
@@ -52,7 +48,6 @@ let package = Package(
         .target(
             name: "Cardinal",
             dependencies: [
-                .product(name: "Algebra", package: "algebra"),
                 .product(name: "Magnitude", package: "magnitude"),
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Subtraction", package: "subtraction"),
@@ -86,7 +81,6 @@ let package = Package(
         .testTarget(
             name: "Cardinal Tests",
             dependencies: [
-                .product(name: "Algebra", package: "algebra"),
                 .product(name: "Magnitude", package: "magnitude"),
                 .target(name: "Cardinal"),
                 .product(name: "Addition", package: "addition"),
