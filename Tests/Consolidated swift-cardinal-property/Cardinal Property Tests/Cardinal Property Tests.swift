@@ -4,9 +4,6 @@ import Property
 import Subtraction
 import Testing
 
-import struct Cardinal.Cardinal
-import struct Property.Property
-
 enum `Cardinal Property Tests` {}
 
 extension `Cardinal Property Tests` {

@@ -91,14 +91,17 @@ private func perform(_ operation: String, count: Cardinal) {
     switch operation {
     case "array-repeating": _ = Array(repeating: 1, count: count)
     case "contiguous-repeating": _ = ContiguousArray(repeating: 1, count: count)
+
     case "array-capacity":
         let _: [Int] = unsafe Array(unsafeUninitializedCapacity: count) { _, _ in
             preconditionFailure("The initializer must not run")
         }
+
     case "contiguous-capacity":
         let _: ContiguousArray<Int> = unsafe ContiguousArray(unsafeUninitializedCapacity: count) { _, _ in
             preconditionFailure("The initializer must not run")
         }
+
     case "string": _ = String(repeating: "a", count: count)
     case "reserve": values.reserveCapacity(count)
     case "remove-first": values.removeFirst(count)
@@ -107,13 +110,17 @@ private func perform(_ operation: String, count: Cardinal) {
     case "suffix": _ = values.suffix(count)
     case "drop-first": _ = values.dropFirst(count)
     case "drop-last": _ = values.dropLast(count)
+
     case "set-reserve":
         var set = Set([1])
         set.reserveCapacity(count)
+
     case "set-capacity": _ = Set<Int>(minimumCapacity: count)
+
     case "dictionary-reserve":
         var dictionary = [1: 2]
         dictionary.reserveCapacity(count)
+
     case "dictionary-capacity": _ = [Int: Int](minimumCapacity: count)
     default: performMemory(operation, count: count)
     }
@@ -143,33 +150,40 @@ private func performMemory(_ operation: String, count: Cardinal) {
         } else {
             unsafe target.moveInitialize(from: source, count: count)
         }
+
     case "buffer-count":
         let buffer = unsafe UnsafeBufferPointer(start: UnsafePointer(source), count: count)
         precondition(buffer.count >= 0)
+
     case "mutable-buffer-count":
         let buffer = unsafe UnsafeMutableBufferPointer(start: source, count: count)
         precondition(buffer.count >= 0)
+
     case "raw-buffer-count":
         let buffer = unsafe UnsafeRawBufferPointer(
             start: UnsafeRawPointer(source),
             count: count
         )
         precondition(buffer.count >= 0)
+
     case "mutable-raw-buffer-count":
         let buffer = unsafe UnsafeMutableRawBufferPointer(
             start: UnsafeMutableRawPointer(source),
             count: count
         )
         precondition(buffer.count >= 0)
+
     case "raw-span":
         let span = unsafe RawSpan(_unsafeStart: UnsafeRawPointer(source), byteCount: count)
         precondition(span.byteCount >= 0)
+
     case "mutable-raw-span":
         let span = unsafe MutableRawSpan(
             _unsafeStart: UnsafeMutableRawPointer(source),
             byteCount: count
         )
         precondition(span.byteCount >= 0)
+
     case "output-count", "output-remove", "output-append":
         let buffer = unsafe UnsafeMutableBufferPointer(start: source, count: 2)
         var output = unsafe OutputSpan(
@@ -179,6 +193,7 @@ private func performMemory(_ operation: String, count: Cardinal) {
         if operation == "output-remove" { output.removeLast(count) }
         if operation == "output-append" { output.append(repeating: 20, count: count) }
         _ = unsafe output.finalize(for: buffer)
+
     default:
         if operation.hasPrefix("mutable-span") {
             var span = unsafe MutableSpan(
