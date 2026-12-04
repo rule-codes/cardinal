@@ -23,6 +23,8 @@ extension Swift::Collection {
     }
 
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: overload of Swift.Collection.dropFirst(_:) that takes a Cardinal carrier; the name is the standard library's.
     public __consuming func dropFirst(
         _ k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
@@ -33,6 +35,8 @@ extension Swift::Collection {
     }
 
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: overload of Swift.Collection.dropLast(_:) that takes a Cardinal carrier; the name is the standard library's.
     public __consuming func dropLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) -> SubSequence {
         guard let length = try? Int(k.underlying) else {
             preconditionFailure("Count is not representable as Int")

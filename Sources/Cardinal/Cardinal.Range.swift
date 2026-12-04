@@ -6,7 +6,7 @@ extension Cardinal {
 }
 
 extension Cardinal.Range {
-    public func permitsAnother(after count: Cardinal) -> Bool {
+    public func continues(after count: Cardinal) -> Bool {
         switch bounds {
         case .empty: false
         case .bounded(_, let maximum): count < maximum

@@ -11,13 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Cardinal", targets: ["Cardinal"]),
-
-        .library(
-            name: "Cardinal Foundation Integration",
-            targets: ["Cardinal Foundation Integration"]
-        ),
-        .library(name: "Cardinal Test Support", targets: ["Cardinal Test Support"]),
+        .library(name: "Cardinal", targets: ["Cardinal"])
     ],
     dependencies: [
 
@@ -64,20 +58,6 @@ let package = Package(
             ]
         ),
 
-        .target(
-            name: "Cardinal Foundation Integration",
-            dependencies: [
-                .target(name: "Cardinal")
-            ],
-            path: "Sources/Cardinal Foundation Integration"
-        ),
-        .target(
-            name: "Cardinal Test Support",
-            dependencies: [
-                .target(name: "Cardinal")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Cardinal Tests",
             dependencies: [
@@ -88,7 +68,6 @@ let package = Package(
                 .product(name: "Property", package: "property"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Carrier", package: "carrier"),
-                .target(name: "Cardinal Test Support"),
             ],
             path: "Tests/Cardinal Tests"
         ),
