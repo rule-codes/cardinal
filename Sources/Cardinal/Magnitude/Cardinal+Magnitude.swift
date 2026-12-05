@@ -4,7 +4,7 @@ public import Property
 public import Subtraction
 public import Tagged
 
-extension Cardinal: Magnitude::Scalar {
+extension Cardinal: Magnitude.Scalar {
     @inlinable
     public var isFinite: Bool { true }
 }
