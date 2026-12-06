@@ -1,3 +1,7 @@
+public import Addition
+public import Property
+public import Subtraction
+
 public struct Cardinal {
 
     public let rawValue: UInt
@@ -82,7 +86,6 @@ extension Cardinal {
     }
 }
 
-
 #if SYNCHRONIZATION_AVAILABLE
     import Synchronization
 #endif
@@ -115,4 +118,13 @@ extension Cardinal: Swift::Hashable, Swift::Comparable {
     public borrowing func hash(into hasher: inout Hasher) {
         hasher.combine(rawValue)
     }
+}
+
+extension Cardinal {
+
+    @inlinable
+    public var add: Property::Property<Addition, Self> { Property::Property(self) }
+
+    @inlinable
+    public var subtract: Property::Property<Subtraction, Self> { Property::Property(self) }
 }

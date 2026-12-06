@@ -6,7 +6,7 @@ extension Swift::Dictionary {
     public mutating func reserveCapacity(
         _ minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let capacity = try? Int(minimumCapacity.underlying) else {
+        guard let capacity = Int(exactly: minimumCapacity.underlying) else {
             preconditionFailure("Capacity is not representable as Int")
         }
         self.reserveCapacity(capacity)
@@ -14,7 +14,7 @@ extension Swift::Dictionary {
 
     @inlinable
     public init(minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let capacity = try? Int(minimumCapacity.underlying) else {
+        guard let capacity = Int(exactly: minimumCapacity.underlying) else {
             preconditionFailure("Capacity is not representable as Int")
         }
         self.init(minimumCapacity: capacity)

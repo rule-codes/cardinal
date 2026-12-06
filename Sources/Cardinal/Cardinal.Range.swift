@@ -13,9 +13,4 @@ extension Cardinal.Range {
         case .unbounded: true
         }
     }
-
-    @available(*, deprecated, renamed: "continues(after:)")
-    public func permitsAnother(after count: Cardinal) -> Bool {
-        continues(after: count)
-    }
 }

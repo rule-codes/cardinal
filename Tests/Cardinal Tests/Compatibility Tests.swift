@@ -109,20 +109,20 @@ extension `Compatibility Tests` {
                 unsafe buffer.baseAddress!.initialize(to: 23)
                 count = .one
             }
-            let values: [Int]
-            if contiguous {
-                values = unsafe Array(
-                    ContiguousArray(
+            let values: [Int] =
+                if contiguous {
+                    unsafe Array(
+                        ContiguousArray(
+                            unsafeUninitializedCapacity: capacity,
+                            initializingWith: initialize
+                        )
+                    )
+                } else {
+                    unsafe Array(
                         unsafeUninitializedCapacity: capacity,
                         initializingWith: initialize
                     )
-                )
-            } else {
-                values = unsafe Array(
-                    unsafeUninitializedCapacity: capacity,
-                    initializingWith: initialize
-                )
-            }
+                }
             #expect(values == [23])
         }
 

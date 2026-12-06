@@ -1,13 +1,6 @@
 public import Property
 public import Subtraction
 
-extension Cardinal {
-    @inlinable
-    public var subtract: Property::Property<Subtraction, Self> {
-        Property::Property(self)
-    }
-}
-
 extension Property::Property where Tag == Subtraction, Base == Cardinal {
 
     @inlinable

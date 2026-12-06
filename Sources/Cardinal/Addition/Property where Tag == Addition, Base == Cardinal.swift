@@ -1,11 +1,6 @@
 public import Addition
 public import Property
 
-extension Cardinal {
-    @inlinable
-    public var add: Property<Addition, Self> { Property(self) }
-}
-
 extension Property where Tag == Addition, Base == Cardinal {
     @inlinable
     public func exact(_ other: Base) throws(Cardinal.Error) -> Base {

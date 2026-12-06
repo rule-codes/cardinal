@@ -9,7 +9,7 @@ extension Swift::Span where Element: ~Copyable {
         _unsafeStart start: UnsafePointer<Element>,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         unsafe self.init(
@@ -21,7 +21,7 @@ extension Swift::Span where Element: ~Copyable {
     @inlinable
     @_lifetime(copy self)
     public func extracting(first maxLength: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        guard let length = try? Int(maxLength.underlying) else {
+        guard let length = Int(exactly: maxLength.underlying) else {
             preconditionFailure("Length is not representable as Int")
         }
         return self.extracting(first: length)
@@ -30,7 +30,7 @@ extension Swift::Span where Element: ~Copyable {
     @inlinable
     @_lifetime(copy self)
     public func extracting(droppingFirst k: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        guard let length = try? Int(k.underlying) else {
+        guard let length = Int(exactly: k.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         return self.extracting(droppingFirst: length)
@@ -39,7 +39,7 @@ extension Swift::Span where Element: ~Copyable {
     @inlinable
     @_lifetime(copy self)
     public func extracting(last maxLength: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        guard let length = try? Int(maxLength.underlying) else {
+        guard let length = Int(exactly: maxLength.underlying) else {
             preconditionFailure("Length is not representable as Int")
         }
         return self.extracting(last: length)
@@ -48,7 +48,7 @@ extension Swift::Span where Element: ~Copyable {
     @inlinable
     @_lifetime(copy self)
     public func extracting(droppingLast k: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        guard let length = try? Int(k.underlying) else {
+        guard let length = Int(exactly: k.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         return self.extracting(droppingLast: length)

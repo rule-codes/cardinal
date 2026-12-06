@@ -14,7 +14,6 @@ let package = Package(
         .library(name: "Cardinal", targets: ["Cardinal"])
     ],
     dependencies: [
-
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/addition",
@@ -38,7 +37,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(name: "Cardinal Range Tests", dependencies: [.target(name: "Cardinal")]),
         .target(
             name: "Cardinal",
             dependencies: [
@@ -70,24 +68,6 @@ let package = Package(
                 .product(name: "Carrier", package: "carrier"),
             ],
             path: "Tests/Cardinal Tests"
-        ),
-        .testTarget(
-            name: "Consolidated Cardinal Property Tests",
-            dependencies: [
-
-                .target(name: "Cardinal"),
-                .product(name: "Addition", package: "addition"),
-                .product(name: "Subtraction", package: "subtraction"),
-                .product(name: "Property", package: "property"),
-            ],
-            path: "Tests/Consolidated swift-cardinal-property"
-        ),
-        .testTarget(
-            name: "Consolidated Cardinal Carrier Tests",
-            dependencies: [
-                .target(name: "Cardinal"), .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Consolidated swift-cardinal-carrier"
         ),
     ],
     swiftLanguageModes: [.v6]

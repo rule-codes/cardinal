@@ -55,16 +55,14 @@ extension `Storage limits Tests` {
             ) { [operation = operation as String, raw = raw as UInt] in
                 do {
                     if operation.hasPrefix("array") {
-                        let _: [Int] = try unsafe Array(unsafeUninitializedCapacity: Cardinal(2)) {
-                            (_, initialized) throws(InitializerFailure) in
+                        let _: [Int] = try unsafe Array(unsafeUninitializedCapacity: Cardinal(2)) { _, initialized throws(InitializerFailure) in
                             initialized = Cardinal(raw)
                             if operation.hasSuffix("throw") { throw .element }
                         }
                     } else {
                         let _: ContiguousArray<Int> = try unsafe ContiguousArray(
                             unsafeUninitializedCapacity: Cardinal(2)
-                        ) {
-                            (_, initialized) throws(InitializerFailure) in
+                        ) { _, initialized throws(InitializerFailure) in
                             initialized = Cardinal(raw)
                             if operation.hasSuffix("throw") { throw .element }
                         }

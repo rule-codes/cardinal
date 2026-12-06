@@ -7,7 +7,7 @@ extension Swift::UnsafeMutableBufferPointer where Element: ~Copyable {
         start: UnsafeMutablePointer<Element>?,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         unsafe self.init(start: start, count: length)
@@ -15,7 +15,7 @@ extension Swift::UnsafeMutableBufferPointer where Element: ~Copyable {
 
     @inlinable
     public static func allocate(capacity: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        guard let length = try? Int(capacity.underlying) else {
+        guard let length = Int(exactly: capacity.underlying) else {
             preconditionFailure("Capacity is not representable as Int")
         }
         return Self.allocate(capacity: length)

@@ -2,13 +2,13 @@ import Cardinal
 import Carrier
 import Testing
 
-enum `Span+Cardinal Tests` {}
+enum `Span+Cardinal compatibility Tests` {}
 
-extension `Span+Cardinal Tests` {
+extension `Span+Cardinal compatibility Tests` {
     @Suite struct `Cardinal span compatibility` {}
 }
 
-extension `Span+Cardinal Tests`.`Cardinal span compatibility` {
+extension `Span+Cardinal compatibility Tests`.`Cardinal span compatibility` {
     @Test
     func `Span typed-Cardinal init reads the underlying buffer`() {
         let values: [Int] = [10, 20, 30]
@@ -41,7 +41,7 @@ extension `Span+Cardinal Tests`.`Cardinal span compatibility` {
     }
 }
 
-extension `Span+Cardinal Tests`.`Cardinal span compatibility` {
+extension `Span+Cardinal compatibility Tests`.`Cardinal span compatibility` {
     @Test
     func `Span typed-Cardinal init with zero count is empty`() {
         let values: [Int] = [7]

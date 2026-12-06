@@ -4,7 +4,7 @@ extension Swift::ContiguousArray {
 
     @inlinable
     public init(repeating repeatedValue: Element, count: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Array count is not representable as Int")
         }
         self.init(repeating: repeatedValue, count: length)
@@ -18,7 +18,7 @@ extension Swift::ContiguousArray {
             _ initializedCount: inout C
         ) throws(E) -> Void
     ) throws(E) {
-        guard let capacity = try? Int(unsafeUninitializedCapacity.underlying) else {
+        guard let capacity = Int(exactly: unsafeUninitializedCapacity.underlying) else {
             preconditionFailure("Array capacity is not representable as Int")
         }
         try unsafe self.init(
@@ -26,7 +26,7 @@ extension Swift::ContiguousArray {
             initializingWith: { buffer, count throws(E) in
                 var typedCount = C(Cardinal(UInt(count)))
                 defer {
-                    guard let initializedCount = try? Int(typedCount.underlying) else {
+                    guard let initializedCount = Int(exactly: typedCount.underlying) else {
                         preconditionFailure("Initialized count is not representable as Int")
                     }
                     precondition(initializedCount <= capacity, "Initialized count exceeds capacity")

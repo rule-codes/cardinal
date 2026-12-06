@@ -32,8 +32,7 @@ extension `Storage regressions Tests` {
             await #expect(processExitsWith: .success) {
                 let deaths = Deaths()
                 func build() throws(ElementFailure) -> [Element] {
-                    try unsafe Array(unsafeUninitializedCapacity: Cardinal(2)) {
-                        (buffer, count) throws(ElementFailure) in
+                    try unsafe Array(unsafeUninitializedCapacity: Cardinal(2)) { buffer, count throws(ElementFailure) in
                         unsafe buffer.baseAddress!.initialize(to: Element(deaths))
                         count = Cardinal(1)
                         throw .element
@@ -53,8 +52,7 @@ extension `Storage regressions Tests` {
             await #expect(processExitsWith: .success) {
                 let deaths = Deaths()
                 func build() throws(ElementFailure) -> ContiguousArray<Element> {
-                    try unsafe ContiguousArray(unsafeUninitializedCapacity: Cardinal(2)) {
-                        (buffer, count) throws(ElementFailure) in
+                    try unsafe ContiguousArray(unsafeUninitializedCapacity: Cardinal(2)) { buffer, count throws(ElementFailure) in
                         unsafe buffer.baseAddress!.initialize(to: Element(deaths))
                         count = Cardinal(1)
                         throw .element

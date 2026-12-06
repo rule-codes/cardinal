@@ -9,7 +9,7 @@ extension Swift::OutputSpan where Element: ~Copyable {
         buffer: UnsafeMutableBufferPointer<Element>,
         initializedCount: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = try? Int(initializedCount.underlying) else {
+        guard let length = Int(exactly: initializedCount.underlying) else {
             preconditionFailure("Initialized count is not representable as Int")
         }
         unsafe self.init(
@@ -23,7 +23,7 @@ extension Swift::OutputSpan where Element: ~Copyable {
     // swift-linter:disable:next compound identifier
     // REASON: overload of Swift.OutputSpan.removeLast(_:) that takes a Cardinal carrier; the name is the standard library's.
     public mutating func removeLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let length = try? Int(k.underlying) else {
+        guard let length = Int(exactly: k.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         removeLast(length)
@@ -38,7 +38,7 @@ extension Swift::OutputSpan {
         repeating repeatedValue: Element,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Count is not representable as Int")
         }
         append(repeating: repeatedValue, count: length)
