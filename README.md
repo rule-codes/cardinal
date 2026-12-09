@@ -1,6 +1,6 @@
 # cardinal
 
-Use this package when you need a count that can never be negative, and want arithmetic on it to say what happens at the edges. Start from `Cardinal`. Wrap it in a `Tagged` type or your own carrier to keep counts of different things apart. For a position rather than a count, use swift-ordinal. With the `Algebra` trait, `Cardinal.monoid` gives the commutative monoid of counts under addition.
+Use this package when you need a count that can never be negative, and want arithmetic on it to say what happens at the edges. Start from `Cardinal`. Wrap it in a `Tagged` type or your own carrier to keep counts of different things apart. For a position rather than a count, use ordinal. With the `Algebra` trait, `Cardinal.monoid` gives the commutative monoid of counts under addition.
 
 ## Laws
 
