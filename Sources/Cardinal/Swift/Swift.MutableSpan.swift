@@ -5,6 +5,8 @@ extension Swift::MutableSpan where Element: ~Copyable {
     @unsafe
     @_lifetime(borrow start)
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public init(
         _unsafeStart start: UnsafeMutablePointer<Element>,
         count: some Carrier::Carrier.`Protocol`<Cardinal>

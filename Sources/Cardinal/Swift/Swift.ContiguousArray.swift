@@ -11,6 +11,8 @@ extension Swift::ContiguousArray {
     }
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public init<C: Carrier::Carrier.`Protocol`<Cardinal>, E: Swift::Error>(
         unsafeUninitializedCapacity: C,
         initializingWith initializer: (

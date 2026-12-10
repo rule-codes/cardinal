@@ -58,6 +58,7 @@ extension `Carrier operations Tests` {
             let large = Count<Elements>(Cardinal(UInt.max))
             #expect(Int(bitPattern: large) == -1)
             #expect(UInt32(Count<Elements>(Cardinal(UInt(UInt32.max)))) == UInt32.max)
+            #expect(UInt(large) == UInt.max)
         }
 
         @Test

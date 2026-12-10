@@ -2,7 +2,7 @@ public import Addition
 public import Property
 public import Subtraction
 
-public struct Cardinal {
+@frozen public struct Cardinal {
 
     public let rawValue: UInt
 }

@@ -3,6 +3,8 @@ public import Carrier
 extension Swift::UnsafeMutableRawBufferPointer {
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public init(start: UnsafeMutableRawPointer?, count: some Carrier::Carrier.`Protocol`<Cardinal>) {
         guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Count is not representable as Int")
@@ -11,6 +13,8 @@ extension Swift::UnsafeMutableRawBufferPointer {
     }
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public static func allocate(
         byteCount: some Carrier::Carrier.`Protocol`<Cardinal>,
         alignment: some Carrier::Carrier.`Protocol`<Cardinal>

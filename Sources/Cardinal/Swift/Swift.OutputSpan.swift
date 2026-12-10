@@ -5,6 +5,8 @@ extension Swift::OutputSpan where Element: ~Copyable {
     @unsafe
     @inlinable
     @_lifetime(borrow buffer)
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public init(
         buffer: UnsafeMutableBufferPointer<Element>,
         initializedCount: some Carrier::Carrier.`Protocol`<Cardinal>
