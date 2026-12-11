@@ -9,8 +9,9 @@ func `saturating addition clamps at the maximum`() {
 }
 
 @Test
-func `plus traps on overflow`() async {
+func `plus traps on an overflowing sum that is used`() async {
     await #expect(processExitsWith: .failure) {
-        _ = Cardinal.max + .one
+        let sum = Cardinal.max + .one
+        print(sum)
     }
 }
