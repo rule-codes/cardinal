@@ -16,3 +16,10 @@ func `standard conformances are intrinsic`() {
     #expect(Set([two, two, three]).count == 2)
     #expect(two.description == "2")
 }
+
+@Test
+func `a cardinal ranges from zero through UInt.max`() {
+    #expect(Cardinal.zero.rawValue == 0)
+    #expect(Cardinal.max.rawValue == UInt.max)
+    #expect(Cardinal(UInt.max) == .max)
+}

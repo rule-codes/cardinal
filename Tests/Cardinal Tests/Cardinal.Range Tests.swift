@@ -47,3 +47,17 @@ import Testing
         #expect(Cardinal.Laws.bounds(...Cardinal.max, decide: count))
     }
 }
+@Test func `every range continues after a count only below its maximum`() {
+    let counts: [Cardinal] = [0, 1, 2, 4, 5, 6, Cardinal(UInt.max - 1), .max]
+    for count in counts {
+        #expect(Cardinal.Laws.continues(Cardinal(2)..<5, afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(Cardinal(5)..<5, afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(Cardinal(2)...5, afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(Cardinal(0)..., afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(Cardinal(5)..., afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(..<Cardinal(0), afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(..<Cardinal(5), afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(...Cardinal(0), afterOnlyBelowItsMaximum: count))
+        #expect(Cardinal.Laws.continues(...Cardinal.max, afterOnlyBelowItsMaximum: count))
+    }
+}

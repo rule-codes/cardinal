@@ -31,3 +31,5 @@ Class: atom.
 ## Laws
 
 - `Cardinal.Laws.bounds(_:decide:)`
+- `Cardinal.Laws.carrier(_:addsAndSubtractsAsItsCardinal:)`
+- `Cardinal.Laws.continues(_:afterOnlyBelowItsMaximum:)`

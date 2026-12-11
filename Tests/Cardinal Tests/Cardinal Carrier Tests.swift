@@ -1,8 +1,10 @@
 import Addition
 import Cardinal
+import Cardinal_Test_Support
 import Carrier
 import Property
 import Subtraction
+import Tagged
 import Testing
 
 private struct Word: Carrier::Carrier.`Protocol` {
@@ -52,4 +54,23 @@ func `shared operation identities preserve a carrier domain`() throws {
 
     #expect(seven == Count(Cardinal(7 as UInt)))
     #expect(three == Count(Cardinal(3 as UInt)))
+}
+
+@Test
+func `every cardinal carrier adds and subtracts as its cardinal`() {
+    let counts: [Cardinal] = [.zero, .one, Cardinal(5 as UInt), Cardinal(UInt.max - 1), .max]
+    for base in counts {
+        for other in counts {
+            #expect(Cardinal.Laws.carrier(base, addsAndSubtractsAsItsCardinal: other))
+            #expect(
+                Cardinal.Laws.carrier(Count<Files>(base), addsAndSubtractsAsItsCardinal: Count<Files>(other))
+            )
+            #expect(
+                Cardinal.Laws.carrier(
+                    Tagged::Tagged<Files, Cardinal>(base),
+                    addsAndSubtractsAsItsCardinal: Tagged::Tagged<Files, Cardinal>(other)
+                )
+            )
+        }
+    }
 }
