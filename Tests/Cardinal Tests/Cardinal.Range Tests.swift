@@ -1,4 +1,5 @@
 import Cardinal
+import Cardinal_Test_Support
 import Testing
 
 @Test func `inclusive and exclusive limits`() {
@@ -31,4 +32,18 @@ import Testing
     #expect(!empty.continues(after: 3))
     let open: Range<Cardinal> = 2..<5
     #expect(open.bounds == .bounded(minimum: 2, maximum: 4))
+}
+@Test func `every range keeps the bounds law`() {
+    let counts: [Cardinal] = [0, 1, 2, 4, 5, 6, Cardinal(UInt.max - 1), .max]
+    for count in counts {
+        #expect(Cardinal.Laws.bounds(Cardinal(2)..<5, decide: count))
+        #expect(Cardinal.Laws.bounds(Cardinal(5)..<5, decide: count))
+        #expect(Cardinal.Laws.bounds(Cardinal(2)...5, decide: count))
+        #expect(Cardinal.Laws.bounds(Cardinal(0)..., decide: count))
+        #expect(Cardinal.Laws.bounds(Cardinal(5)..., decide: count))
+        #expect(Cardinal.Laws.bounds(..<Cardinal(0), decide: count))
+        #expect(Cardinal.Laws.bounds(..<Cardinal(5), decide: count))
+        #expect(Cardinal.Laws.bounds(...Cardinal(0), decide: count))
+        #expect(Cardinal.Laws.bounds(...Cardinal.max, decide: count))
+    }
 }

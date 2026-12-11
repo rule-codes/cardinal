@@ -7,6 +7,7 @@ Class: atom.
 ## Products
 
 - `Cardinal` (library)
+- `Cardinal Test Support` (library)
 
 ## Platforms
 
@@ -26,3 +27,7 @@ Class: atom.
 - `Cardinal.Error` (enum)
 - `Cardinal.Range` (protocol)
 - `Cardinal.Underlying` (typealias)
+
+## Laws
+
+- `Cardinal.Laws.bounds(_:decide:)`

@@ -11,7 +11,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Cardinal", targets: ["Cardinal"])
+        .library(name: "Cardinal", targets: ["Cardinal"]),
+        .library(name: "Cardinal Test Support", targets: ["Cardinal Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
@@ -55,10 +56,17 @@ let package = Package(
                 )
             ]
         ),
-
+        .target(
+            name: "Cardinal Test Support",
+            dependencies: [
+                .target(name: "Cardinal")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Cardinal Tests",
             dependencies: [
+                .target(name: "Cardinal Test Support"),
                 .product(name: "Magnitude", package: "magnitude"),
                 .target(name: "Cardinal"),
                 .product(name: "Addition", package: "addition"),
