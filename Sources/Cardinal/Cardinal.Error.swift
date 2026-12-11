@@ -1,6 +1,7 @@
 extension Cardinal {
 
-    @frozen public enum Error: Swift::Error, Hashable, Sendable {
+    // UNFROZEN: the kinds of failure grow with the operations of the type.
+    public enum Error: Swift::Error, Hashable, Sendable {
 
         case overflow
 
