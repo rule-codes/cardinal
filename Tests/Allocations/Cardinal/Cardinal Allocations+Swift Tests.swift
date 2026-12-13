@@ -107,10 +107,10 @@
         }
 
         @Test
-        func `Swift::RangeReplaceableCollection.reserveCapacity(_:)`() {
-            Self.record("Swift::RangeReplaceableCollection.reserveCapacity(_:)", expected: 1) {
+        func `Swift::RangeReplaceableCollection.reserve(minimum:)`() {
+            Self.record("Swift::RangeReplaceableCollection.reserve(minimum:)", expected: 1) {
                 var numbers: [Swift.Int] = []
-                numbers.reserveCapacity(Self.two)
+                numbers.reserve(minimum: Self.two)
                 Benchmark.consume(numbers)
             }
         }
@@ -123,10 +123,10 @@
         }
 
         @Test
-        func `Swift::Dictionary.reserveCapacity(_:)`() {
-            Self.record("Swift::Dictionary.reserveCapacity(_:)", expected: 1) {
+        func `Swift::Dictionary.reserve(minimum:)`() {
+            Self.record("Swift::Dictionary.reserve(minimum:)", expected: 1) {
                 var table: [Swift.Int: Swift.Int] = [:]
-                table.reserveCapacity(Self.two)
+                table.reserve(minimum: Self.two)
                 Benchmark.consume(table)
             }
         }
@@ -139,10 +139,10 @@
         }
 
         @Test
-        func `Swift::Set.reserveCapacity(_:)`() {
-            Self.record("Swift::Set.reserveCapacity(_:)", expected: 1) {
+        func `Swift::Set.reserve(minimum:)`() {
+            Self.record("Swift::Set.reserve(minimum:)", expected: 1) {
                 var members: Set<Swift.Int> = []
-                members.reserveCapacity(Self.two)
+                members.reserve(minimum: Self.two)
                 Benchmark.consume(members)
             }
         }

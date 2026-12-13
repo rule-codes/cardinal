@@ -44,17 +44,17 @@ extension `Storage values Tests` {
         func `reserve and removal preserve collection values`() {
             let two = Tagged<StorageDomain, Cardinal>(Cardinal(2))
             var values = [10, 20, 30, 40]
-            values.reserveCapacity(two)
+            values.reserve(minimum: two)
             values.removeFirst(two)
             values.removeLast(Cardinal(1))
             #expect(values == [30])
             var set = Set<Int>(minimumCapacity: two)
             set.insert(3)
-            set.reserveCapacity(Cardinal(4))
+            set.reserve(minimum: Cardinal(4))
             #expect(set == Set([3]))
             var dictionary = [Int: Int](minimumCapacity: two)
             dictionary[3] = 4
-            dictionary.reserveCapacity(Cardinal(4))
+            dictionary.reserve(minimum: Cardinal(4))
             #expect(dictionary == [3: 4])
         }
 

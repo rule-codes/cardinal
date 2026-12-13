@@ -22,7 +22,7 @@ extension `Storage regressions Tests` {
         func `reserve capacity cannot reinterpret a positive count`() async {
             await #expect(processExitsWith: .failure) {
                 var collection = RecordingCollection()
-                collection.reserveCapacity(Cardinal(UInt.max))
+                collection.reserve(minimum: Cardinal(UInt.max))
                 precondition(collection.requestedCapacity == -1)
             }
         }

@@ -3,8 +3,8 @@ public import Carrier
 extension Swift::RangeReplaceableCollection {
 
     @inlinable
-    public mutating func reserveCapacity(
-        _ minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
+    public mutating func reserve(
+        minimum minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
         guard let capacity = Int(exactly: minimumCapacity.underlying) else {
             preconditionFailure("Capacity is not representable as Int")

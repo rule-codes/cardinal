@@ -94,7 +94,7 @@ extension `Compatibility Tests` {
             #expect(ContiguousArray(repeating: 7, count: two) == [7, 7])
             #expect(Array(values.prefix(large)) == values)
             #expect(values.dropFirst(large).isEmpty)
-            values.reserveCapacity(two)
+            values.reserve(minimum: two)
             values.removeFirst(Count<Elements>.one)
             values.removeLast(Count<Elements>.one)
             #expect(values.isEmpty)

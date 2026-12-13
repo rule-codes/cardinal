@@ -101,7 +101,7 @@ private func perform(_ operation: String, count: Cardinal) {
         }
 
     case "string": _ = String(repeating: "a", count: count)
-    case "reserve": values.reserveCapacity(count)
+    case "reserve": values.reserve(minimum: count)
     case "remove-first": values.removeFirst(count)
     case "remove-last": values.removeLast(count)
     case "prefix": _ = values.prefix(count)
@@ -111,13 +111,13 @@ private func perform(_ operation: String, count: Cardinal) {
 
     case "set-reserve":
         var set = Set([1])
-        set.reserveCapacity(count)
+        set.reserve(minimum: count)
 
     case "set-capacity": _ = Set<Int>(minimumCapacity: count)
 
     case "dictionary-reserve":
         var dictionary = [1: 2]
-        dictionary.reserveCapacity(count)
+        dictionary.reserve(minimum: count)
 
     case "dictionary-capacity": _ = [Int: Int](minimumCapacity: count)
     default: performMemory(operation, count: count)
