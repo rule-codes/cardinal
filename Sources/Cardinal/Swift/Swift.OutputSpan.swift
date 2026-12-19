@@ -5,8 +5,6 @@ extension Swift::OutputSpan where Element: ~Copyable {
     @unsafe
     @inlinable
     @_lifetime(borrow buffer)
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the Cardinal-counted form of the standard library's own pointer API; the pointer is its signature.
     public init(
         buffer: UnsafeMutableBufferPointer<Element>,
         initializedCount: some Carrier::Carrier.`Protocol`<Cardinal>
@@ -22,8 +20,6 @@ extension Swift::OutputSpan where Element: ~Copyable {
 
     @inlinable
     @_lifetime(self: copy self)
-    // swift-linter:disable:next compound identifier
-    // REASON: overload of Swift.OutputSpan.removeLast(_:) that takes a Cardinal carrier; the name is the standard library's.
     public mutating func removeLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) {
         guard let length = Int(exactly: k.underlying) else {
             preconditionFailure("Count is not representable as Int")
