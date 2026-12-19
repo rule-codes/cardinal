@@ -95,6 +95,17 @@ extension Cardinal: Swift::CustomStringConvertible {
     public var description: String { rawValue.description }
 }
 
+extension Cardinal: Swift::LosslessStringConvertible {
+
+    public init?(_ description: Swift::String) {
+        let utf8 = description.utf8
+        guard !utf8.isEmpty, utf8.allSatisfy({ $0 >= 0x30 && $0 <= 0x39 }),
+            let value = UInt(description)
+        else { return nil }
+        self.init(value)
+    }
+}
+
 #if SYNCHRONIZATION_AVAILABLE
     import Synchronization
 #endif
