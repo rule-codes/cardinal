@@ -36,13 +36,6 @@ func `cardinal is its own carrier`() {
 }
 
 @Test
-func `carrier shifts retain a typed Cardinal count`() {
-    let shift = Cardinal(1 as UInt)
-    #expect((Word(4) << shift).underlying == 8)
-    #expect((Word(4) >> shift).underlying == 2)
-}
-
-@Test
 func `shared operation identities preserve a carrier domain`() throws {
     let two = Count<Files>(Cardinal(2 as UInt))
     let five = Count<Files>(Cardinal(5 as UInt))

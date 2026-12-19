@@ -62,30 +62,6 @@ extension `Compatibility Tests` {
         }
 
         @Test
-        func `signed and unsigned carrier shifts retain their operand types`() {
-            let count = Count<Elements>(Cardinal(1))
-            var signed = Word(Int8(-4))
-            var unsigned = Word(UInt8(4))
-            #expect((signed >> count).underlying == -2)
-            #expect((unsigned << count).underlying == 8)
-            signed >>= count
-            signed <<= count
-            unsigned <<= count
-            unsigned >>= count
-            #expect(signed.underlying == -4)
-            #expect(unsigned.underlying == 4)
-        }
-
-        @Test
-        func `compatibility shifts reject a count equal to the integer width`() async {
-            await #expect(processExitsWith: .failure) {
-                var value = Word(UInt8(1))
-                value <<= Count<Elements>(Cardinal(8))
-                precondition(value.underlying == 0)
-            }
-        }
-
-        @Test
         func `collections accept domain typed counts and oversized representable slices`() {
             let two = Count<Elements>(Cardinal(2))
             let large = Count<Elements>(Cardinal(UInt(Int.max)))

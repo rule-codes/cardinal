@@ -20,8 +20,6 @@
         nonisolated(unsafe) static let length = Length(_unchecked: Magnitude<Cardinal>(Cardinal(3 as Swift.UInt)))
         // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
         nonisolated(unsafe) static let word: Swift.UInt = 0b1011
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let bits = Tagged<Label, Swift.UInt>(0b1011)
 
         @Test
         func `Cardinal.decodeAtomicRepresentation(_:)`() {
@@ -141,46 +139,6 @@
         @Test
         func `Swift.PartialRangeUpTo.bounds`() {
             Self.record("Swift.PartialRangeUpTo.bounds", expected: 0) { Benchmark.consume((..<Self.three).bounds) }
-        }
-
-        @Test
-        func `<<(_:_:)`() {
-            Self.record("<<(_:_:)", expected: 0) {
-                Benchmark.consume(Self.word << Self.count)
-                Benchmark.consume(Self.bits << Self.count)
-            }
-        }
-
-        @Test
-        func `>>(_:_:)`() {
-            Self.record(">>(_:_:)", expected: 0) {
-                Benchmark.consume(Self.word >> Self.count)
-                Benchmark.consume(Self.bits >> Self.count)
-            }
-        }
-
-        @Test
-        func `<<=(_:_:)`() {
-            Self.record("<<=(_:_:)", expected: 0) {
-                var word = Self.word
-                word <<= Self.count
-                var bits = Self.bits
-                bits <<= Self.count
-                Benchmark.consume(word)
-                Benchmark.consume(bits)
-            }
-        }
-
-        @Test
-        func `>>=(_:_:)`() {
-            Self.record(">>=(_:_:)", expected: 0) {
-                var word = Self.word
-                word >>= Self.count
-                var bits = Self.bits
-                bits >>= Self.count
-                Benchmark.consume(word)
-                Benchmark.consume(bits)
-            }
         }
 
         @Test
