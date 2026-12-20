@@ -8,7 +8,7 @@ func `saturating addition clamps at the maximum`() {
     #expect(maximum.add.saturating(one) == maximum)
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `plus traps on an overflowing sum that is used`() async {
     await #expect(processExitsWith: .failure) {
         let sum = Cardinal.max + .one
