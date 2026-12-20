@@ -3,7 +3,7 @@ public import Carrier
 public import Property
 public import Subtraction
 
-extension Property::Property
+extension Property
 where Tag == Addition, Base: Carrier::Carrier.`Protocol`, Base.Underlying == Cardinal {
 
     @inlinable
@@ -22,7 +22,7 @@ where Tag == Addition, Base: Carrier::Carrier.`Protocol`, Base.Underlying == Car
     }
 }
 
-extension Property::Property
+extension Property
 where Tag == Subtraction, Base: Carrier::Carrier.`Protocol`, Base.Underlying == Cardinal {
 
     @inlinable

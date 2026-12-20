@@ -1,7 +1,7 @@
 public import Property
 public import Subtraction
 
-extension Property::Property where Tag == Subtraction, Base == Cardinal {
+extension Property where Tag == Subtraction, Base == Cardinal {
 
     @inlinable
     public func saturating(_ other: Base) -> Base {

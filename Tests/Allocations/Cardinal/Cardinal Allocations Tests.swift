@@ -29,34 +29,15 @@
         }
 
         @Test
-        func `Property.exact(_:)`() {
-            Self.record("Property.exact(_:)", expected: 0) {
+        func `Property.exact(_: Base)`() {
+            Self.record("Property.exact(_: Base)", expected: 0) {
                 do throws(Cardinal.Error) {
                     Benchmark.consume(try Self.three.add.exact(Self.three))
+                    Benchmark.consume(try Self.three.subtract.exact(Self.three))
                     Benchmark.consume(try Self.size.add.exact(Self.size))
                     Benchmark.consume(try Self.size.subtract.exact(Self.size))
                     Benchmark.consume(try Self.length.add.exact(Self.length))
                     Benchmark.consume(try Self.length.subtract.exact(Self.length))
-                } catch {}
-            }
-        }
-
-        @Test
-        func `Property.saturating(_:)`() {
-            Self.record("Property.saturating(_:)", expected: 0) {
-                Benchmark.consume(Self.three.add.saturating(Self.three))
-                Benchmark.consume(Self.size.add.saturating(Self.size))
-                Benchmark.consume(Self.size.subtract.saturating(Self.size))
-                Benchmark.consume(Self.length.add.saturating(Self.length))
-                Benchmark.consume(Self.length.subtract.saturating(Self.length))
-            }
-        }
-
-        @Test
-        func `Property::Property.exact(_:)`() {
-            Self.record("Property::Property.exact(_:)", expected: 0) {
-                do throws(Cardinal.Error) {
-                    Benchmark.consume(try Self.three.subtract.exact(Self.three))
                     Benchmark.consume(try Self.count.add.exact(Self.count))
                     Benchmark.consume(try Self.count.subtract.exact(Self.count))
                 } catch {}
@@ -64,17 +45,22 @@
         }
 
         @Test
-        func `Property::Property.saturating(_:)`() {
-            Self.record("Property::Property.saturating(_:)", expected: 0) {
+        func `Property.saturating(_: Base)`() {
+            Self.record("Property.saturating(_: Base)", expected: 0) {
+                Benchmark.consume(Self.three.add.saturating(Self.three))
                 Benchmark.consume(Self.three.subtract.saturating(Self.three))
+                Benchmark.consume(Self.size.add.saturating(Self.size))
+                Benchmark.consume(Self.size.subtract.saturating(Self.size))
+                Benchmark.consume(Self.length.add.saturating(Self.length))
+                Benchmark.consume(Self.length.subtract.saturating(Self.length))
                 Benchmark.consume(Self.count.add.saturating(Self.count))
                 Benchmark.consume(Self.count.subtract.saturating(Self.count))
             }
         }
 
         @Test
-        func `Property::Property.callAsFunction(_:)`() {
-            Self.record("Property::Property.callAsFunction(_:)", expected: 0) {
+        func `Property.callAsFunction(_: Base)`() {
+            Self.record("Property.callAsFunction(_: Base)", expected: 0) {
                 do throws(Cardinal.Error) {
                     Benchmark.consume(try Self.count.add(Self.count))
                     Benchmark.consume(try Self.count.subtract(Self.count))
@@ -93,9 +79,8 @@
         }
 
         @Test
-        func `Swift::Int.init(bitPattern:)`() {
-            Self.record("Swift::Int.init(bitPattern:)", expected: 0) {
-                Benchmark.consume(Swift.Int(bitPattern: Self.three))
+        func `Swift::Int.init(bitPattern: some Carrier.Protocol<Cardinal>)`() {
+            Self.record("Swift::Int.init(bitPattern: some Carrier::Carrier.`Protocol`<Cardinal>)", expected: 0) {
                 Benchmark.consume(Swift.Int(bitPattern: Self.count))
             }
         }
@@ -109,9 +94,8 @@
         }
 
         @Test
-        func `Swift::Int.init(exactly:)`() {
-            Self.record("Swift::Int.init(exactly:)", expected: 0) {
-                Benchmark.consume(Swift.Int(exactly: Self.three))
+        func `Swift::Int.init(exactly: Tagged<Tag, Cardinal>)`() {
+            Self.record("Swift::Int.init(exactly: Tagged::Tagged<Tag, Cardinal>)", expected: 0) {
                 Benchmark.consume(Swift.Int(exactly: Self.count))
             }
         }
