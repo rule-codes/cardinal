@@ -1,5 +1,5 @@
 extension Cardinal {
-    @frozen public enum Bounds: Hashable, Sendable {
+    @frozen public enum Bounds: Hashable {
         case empty
 
         case bounded(minimum: Cardinal, maximum: Cardinal)

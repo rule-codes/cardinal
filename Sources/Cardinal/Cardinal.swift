@@ -7,8 +7,6 @@ public import Subtraction
     public let rawValue: UInt
 }
 
-extension Cardinal: Swift::Sendable {}
-
 extension Cardinal {
 
     @inlinable
