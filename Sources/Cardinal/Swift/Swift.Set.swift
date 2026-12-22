@@ -6,17 +6,13 @@ extension Swift::Set {
     public mutating func reserve(
         minimum minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let capacity = Int(exactly: minimumCapacity.underlying) else {
-            preconditionFailure("Capacity is not representable as Int")
-        }
+        let capacity = Int(trapping: minimumCapacity.underlying, "Capacity is not representable as Int")
         self.reserveCapacity(capacity)
     }
 
     @inlinable
     public init(minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let capacity = Int(exactly: minimumCapacity.underlying) else {
-            preconditionFailure("Capacity is not representable as Int")
-        }
+        let capacity = Int(trapping: minimumCapacity.underlying, "Capacity is not representable as Int")
         self.init(minimumCapacity: capacity)
     }
 }

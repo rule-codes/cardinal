@@ -9,9 +9,7 @@ extension Swift::RawSpan {
         _unsafeStart pointer: UnsafeRawPointer,
         byteCount: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = Int(exactly: byteCount.underlying) else {
-            preconditionFailure("Byte count is not representable as Int")
-        }
+        let length = Int(trapping: byteCount.underlying, "Byte count is not representable as Int")
         unsafe self.init(
             _unsafeStart: pointer,
             byteCount: length

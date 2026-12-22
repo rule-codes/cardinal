@@ -59,3 +59,17 @@ extension Swift::Int {
         self = Int(clamping: cardinal.rawValue)
     }
 }
+
+extension Swift::Int {
+
+    @inlinable
+    internal init(
+        trapping cardinal: Cardinal,
+        _ message: @autoclosure () -> Swift::String
+    ) {
+        guard let value = Int(exactly: cardinal) else {
+            preconditionFailure(message())
+        }
+        self = value
+    }
+}

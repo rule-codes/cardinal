@@ -5,9 +5,7 @@ extension Swift::UnsafeMutableRawBufferPointer {
     @inlinable
     @unsafe
     public init(start: UnsafeMutableRawPointer?, count: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let length = Int(exactly: count.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: count.underlying, "Count is not representable as Int")
         unsafe self.init(start: start, count: length)
     }
 
@@ -17,12 +15,8 @@ extension Swift::UnsafeMutableRawBufferPointer {
         byteCount: some Carrier::Carrier.`Protocol`<Cardinal>,
         alignment: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> UnsafeMutableRawBufferPointer {
-        guard let length = Int(exactly: byteCount.underlying) else {
-            preconditionFailure("Byte count is not representable as Int")
-        }
-        guard let byteAlignment = Int(exactly: alignment.underlying) else {
-            preconditionFailure("Alignment is not representable as Int")
-        }
+        let length = Int(trapping: byteCount.underlying, "Byte count is not representable as Int")
+        let byteAlignment = Int(trapping: alignment.underlying, "Alignment is not representable as Int")
         return Self.allocate(
             byteCount: length,
             alignment: byteAlignment

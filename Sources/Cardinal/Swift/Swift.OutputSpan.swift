@@ -9,9 +9,7 @@ extension Swift::OutputSpan where Element: ~Copyable {
         buffer: UnsafeMutableBufferPointer<Element>,
         initializedCount: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = Int(exactly: initializedCount.underlying) else {
-            preconditionFailure("Initialized count is not representable as Int")
-        }
+        let length = Int(trapping: initializedCount.underlying, "Initialized count is not representable as Int")
         unsafe self.init(
             buffer: buffer,
             initializedCount: length
@@ -21,9 +19,7 @@ extension Swift::OutputSpan where Element: ~Copyable {
     @inlinable
     @_lifetime(self: copy self)
     public mutating func removeLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        guard let length = Int(exactly: k.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: k.underlying, "Count is not representable as Int")
         removeLast(length)
     }
 }
@@ -36,9 +32,7 @@ extension Swift::OutputSpan {
         repeating repeatedValue: Element,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = Int(exactly: count.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: count.underlying, "Count is not representable as Int")
         append(repeating: repeatedValue, count: length)
     }
 }

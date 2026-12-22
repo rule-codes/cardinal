@@ -9,9 +9,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
         _unsafeStart start: UnsafeMutablePointer<Element>,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        guard let length = Int(exactly: count.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: count.underlying, "Count is not representable as Int")
         unsafe self.init(
             _unsafeStart: start,
             count: length
@@ -23,9 +21,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         first maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        guard let length = Int(exactly: maxLength.underlying) else {
-            preconditionFailure("Length is not representable as Int")
-        }
+        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
         return self._mutatingExtracting(first: length)
     }
 
@@ -34,9 +30,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         droppingFirst k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        guard let length = Int(exactly: k.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: k.underlying, "Count is not representable as Int")
         return self._mutatingExtracting(droppingFirst: length)
     }
 
@@ -45,9 +39,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         last maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        guard let length = Int(exactly: maxLength.underlying) else {
-            preconditionFailure("Length is not representable as Int")
-        }
+        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
         return self._mutatingExtracting(last: length)
     }
 
@@ -56,9 +48,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         droppingLast k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        guard let length = Int(exactly: k.underlying) else {
-            preconditionFailure("Count is not representable as Int")
-        }
+        let length = Int(trapping: k.underlying, "Count is not representable as Int")
         return self._mutatingExtracting(droppingLast: length)
     }
 }
