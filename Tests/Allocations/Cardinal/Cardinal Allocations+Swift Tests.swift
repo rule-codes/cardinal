@@ -84,6 +84,13 @@
         }
 
         @Test
+        func `Swift::Collection.distance(levenshtein:)`() {
+            Self.record("Swift::Collection.distance(levenshtein:)", expected: 0) {
+                Benchmark.consume(Self.numbers.distance(levenshtein: Self.numbers))
+            }
+        }
+
+        @Test
         func `Swift::Collection.dropLast(_:)`() {
             Self.record("Swift::Collection.dropLast(_:)", expected: 1) { Benchmark.consume(Self.numbers.dropLast(Self.two)) }
         }

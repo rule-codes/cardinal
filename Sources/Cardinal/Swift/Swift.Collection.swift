@@ -31,4 +31,18 @@ extension Swift::Collection {
         let length = Int(clamping: k.underlying)
         return self.dropLast(length)
     }
+
+    @inlinable
+    public func forEach<Failure: Swift::Error>(
+        maximum count: some Carrier::Carrier.`Protocol`<Cardinal>,
+        _ body: (SubSequence) throws(Failure) -> Void
+    ) throws(Failure) {
+        let step = Swift.max(1, Int(clamping: count.underlying))
+        var start = startIndex
+        while start != endIndex {
+            let end = index(start, offsetBy: step, limitedBy: endIndex) ?? endIndex
+            try body(self[start..<end])
+            start = end
+        }
+    }
 }
