@@ -16,11 +16,6 @@ extension Swift::Int {
     }
 
     @inlinable
-    public init<Tag: ~Copyable & ~Escapable>(bitPattern count: Tagged::Tagged<Tag, Cardinal>) {
-        self = Int(bitPattern: count.underlying)
-    }
-
-    @inlinable
     public init<Tag: ~Copyable & ~Escapable>(clamping count: Tagged::Tagged<Tag, Cardinal>) {
         self = Int(clamping: count.underlying)
     }
@@ -45,13 +40,8 @@ extension Swift::Int {
     }
 
     @inlinable
-    public init(bitPattern cardinal: Cardinal) {
-        self = Int(bitPattern: cardinal.rawValue)
-    }
-
-    @inlinable
     public init(bitPattern carrier: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        self = Int(bitPattern: carrier.underlying)
+        self = Int(bitPattern: carrier.underlying.rawValue)
     }
 
     @inlinable

@@ -9,12 +9,9 @@ extension `Storage limits Tests` {
         @Test(
             arguments: [
                 "array-repeating", "contiguous-repeating", "array-capacity", "contiguous-capacity",
-                "string", "reserve", "remove-first", "remove-last", "prefix", "suffix",
-                "drop-first", "drop-last",
+                "string", "reserve", "remove-first", "remove-last",
                 "set-reserve", "set-capacity", "dictionary-reserve", "dictionary-capacity",
-                "span-count", "span-first", "span-last", "span-drop-first", "span-drop-last",
-                "mutable-span-count", "mutable-span-first", "mutable-span-last",
-                "mutable-span-drop-first", "mutable-span-drop-last",
+                "span-count", "mutable-span-count",
                 "raw-span", "mutable-raw-span", "buffer-count", "mutable-buffer-count",
                 "buffer-allocation",
                 "raw-buffer-count", "mutable-raw-buffer-count", "raw-allocation-bytes",
@@ -104,10 +101,6 @@ private func perform(_ operation: String, count: Cardinal) {
     case "reserve": values.reserve(minimum: count)
     case "remove-first": values.removeFirst(count)
     case "remove-last": values.removeLast(count)
-    case "prefix": _ = values.prefix(count)
-    case "suffix": _ = values.suffix(count)
-    case "drop-first": _ = values.dropFirst(count)
-    case "drop-last": _ = values.dropLast(count)
 
     case "set-reserve":
         var set = Set([1])
@@ -192,31 +185,14 @@ private func performMemory(_ operation: String, count: Cardinal) {
         if operation == "output-append" { output.append(repeating: 20, count: count) }
         _ = unsafe output.finalize(for: buffer)
 
-    default:
-        if operation.hasPrefix("mutable-span") {
-            var span = unsafe MutableSpan(
-                _unsafeStart: source,
-                count: operation == "mutable-span-count" ? count : Cardinal(2)
-            )
-            switch operation {
-            case "mutable-span-first": _ = span.extracting(first: count)
-            case "mutable-span-last": _ = span.extracting(last: count)
-            case "mutable-span-drop-first": _ = span.extracting(droppingFirst: count)
-            case "mutable-span-drop-last": _ = span.extracting(droppingLast: count)
-            default: break
-            }
-        } else {
-            let span = unsafe Span(
-                _unsafeStart: UnsafePointer(source),
-                count: operation == "span-count" ? count : Cardinal(2)
-            )
-            switch operation {
-            case "span-first": _ = span.extracting(first: count)
-            case "span-last": _ = span.extracting(last: count)
-            case "span-drop-first": _ = span.extracting(droppingFirst: count)
-            case "span-drop-last": _ = span.extracting(droppingLast: count)
-            default: break
-            }
-        }
+    case "mutable-span-count":
+        let span = unsafe MutableSpan(_unsafeStart: source, count: count)
+        precondition(span.count >= 0)
+
+    case "span-count":
+        let span = unsafe Span(_unsafeStart: UnsafePointer(source), count: count)
+        precondition(span.count >= 0)
+
+    default: break
     }
 }

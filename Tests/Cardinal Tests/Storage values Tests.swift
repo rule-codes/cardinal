@@ -40,6 +40,48 @@ extension `Storage values Tests` {
             #expect(Array(values.dropLast(count)) == Array(values.dropLast(Int(raw))))
         }
 
+        @Test(arguments: [UInt(Int.max) + 1, UInt.max])
+        func `slicing by a count above Int max takes up to all elements`(raw: UInt) {
+            let values = [10, 20, 30]
+            let count = Cardinal(raw)
+            #expect(Array(values.prefix(count)) == values)
+            #expect(Array(values.suffix(count)) == values)
+            #expect(values.dropFirst(count).isEmpty)
+            #expect(values.dropLast(count).isEmpty)
+        }
+
+        @Test(arguments: [UInt(Int.max) + 1, UInt.max])
+        func `span extraction by a count above Int max takes up to all elements`(raw: UInt) {
+            var values = [10, 20, 30]
+            values.withUnsafeMutableBufferPointer { buffer in
+                let pointer = buffer.baseAddress!
+                let count = Cardinal(raw)
+                let span = unsafe Span(_unsafeStart: UnsafePointer(pointer), count: Cardinal(3))
+                #expect(span.extracting(first: count).count == 3)
+                #expect(span.extracting(last: count).count == 3)
+                #expect(span.extracting(droppingFirst: count).count == 0)
+                #expect(span.extracting(droppingLast: count).count == 0)
+
+                var mutable = unsafe MutableSpan(_unsafeStart: pointer, count: Cardinal(3))
+                do {
+                    let first = mutable.extracting(first: count)
+                    #expect(first.count == 3)
+                }
+                do {
+                    let last = mutable.extracting(last: count)
+                    #expect(last.count == 3)
+                }
+                do {
+                    let tail = mutable.extracting(droppingFirst: count)
+                    #expect(tail.count == 0)
+                }
+                do {
+                    let head = mutable.extracting(droppingLast: count)
+                    #expect(head.count == 0)
+                }
+            }
+        }
+
         @Test
         func `reserve and removal preserve collection values`() {
             let two = Tagged<StorageDomain, Cardinal>(Cardinal(2))
@@ -195,6 +237,7 @@ extension `Storage values Tests` {
         func `explicit conversion and full width arithmetic remain available`() throws {
             let maximum = Cardinal(UInt.max)
             let tagged = Tagged<StorageDomain, Cardinal>(maximum)
+            #expect(Int(bitPattern: 5) == 5)
             #expect(Int(bitPattern: maximum) == -1)
             #expect(Int(bitPattern: tagged) == -1)
             #expect(Int(bitPattern: Count<StorageDomain>(maximum)) == -1)

@@ -6,7 +6,7 @@ extension Swift::Collection {
     public __consuming func prefix(
         _ maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self.prefix(length)
     }
 
@@ -14,7 +14,7 @@ extension Swift::Collection {
     public __consuming func suffix(
         _ maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self.suffix(length)
     }
 
@@ -22,13 +22,13 @@ extension Swift::Collection {
     public __consuming func dropFirst(
         _ k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self.dropFirst(length)
     }
 
     @inlinable
     public __consuming func dropLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) -> SubSequence {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self.dropLast(length)
     }
 }

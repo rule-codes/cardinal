@@ -1,7 +1,3 @@
-public import Addition
-public import Property
-public import Subtraction
-
 @frozen public struct Cardinal {
 
     public let rawValue: UInt
@@ -84,10 +80,6 @@ extension Cardinal {
     }
 }
 
-#if SYNCHRONIZATION_AVAILABLE
-    import Synchronization
-#endif
-
 extension Cardinal: Swift::CustomStringConvertible {
 
     public var description: String { rawValue.description }
@@ -104,10 +96,6 @@ extension Cardinal: Swift::LosslessStringConvertible {
     }
 }
 
-#if SYNCHRONIZATION_AVAILABLE
-    import Synchronization
-#endif
-
 extension Cardinal: Swift::ExpressibleByIntegerLiteral {
 
     @_disfavoredOverload
@@ -117,23 +105,10 @@ extension Cardinal: Swift::ExpressibleByIntegerLiteral {
     }
 }
 
-#if SYNCHRONIZATION_AVAILABLE
-    import Synchronization
-#endif
-
 extension Cardinal: Swift::Hashable, Swift::Comparable {
 
     @inlinable
     public borrowing func hash(into hasher: inout Hasher) {
         hasher.combine(rawValue)
     }
-}
-
-extension Cardinal {
-
-    @inlinable
-    public var add: Property::Property<Addition, Self> { Property::Property(self) }
-
-    @inlinable
-    public var subtract: Property::Property<Subtraction, Self> { Property::Property(self) }
 }

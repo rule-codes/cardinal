@@ -19,28 +19,28 @@ extension Swift::Span where Element: ~Copyable {
     @inlinable
     @_lifetime(copy self)
     public func extracting(first maxLength: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self.extracting(first: length)
     }
 
     @inlinable
     @_lifetime(copy self)
     public func extracting(droppingFirst k: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self.extracting(droppingFirst: length)
     }
 
     @inlinable
     @_lifetime(copy self)
     public func extracting(last maxLength: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self.extracting(last: length)
     }
 
     @inlinable
     @_lifetime(copy self)
     public func extracting(droppingLast k: some Carrier::Carrier.`Protocol`<Cardinal>) -> Self {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self.extracting(droppingLast: length)
     }
 }

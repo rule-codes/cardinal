@@ -21,7 +21,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         first maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self._mutatingExtracting(first: length)
     }
 
@@ -30,7 +30,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         droppingFirst k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self._mutatingExtracting(droppingFirst: length)
     }
 
@@ -39,7 +39,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         last maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        let length = Int(trapping: maxLength.underlying, "Length is not representable as Int")
+        let length = Int(clamping: maxLength.underlying)
         return self._mutatingExtracting(last: length)
     }
 
@@ -48,7 +48,7 @@ extension Swift::MutableSpan where Element: ~Copyable {
     public mutating func extracting(
         droppingLast k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> Self {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+        let length = Int(clamping: k.underlying)
         return self._mutatingExtracting(droppingLast: length)
     }
 }
