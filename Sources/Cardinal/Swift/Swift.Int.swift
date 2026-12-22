@@ -65,10 +65,10 @@ extension Swift::Int {
     @inlinable
     internal init(
         trapping cardinal: Cardinal,
-        _ message: @autoclosure () -> Swift::String
+        _ message: Swift::String
     ) {
         guard let value = Int(exactly: cardinal) else {
-            preconditionFailure(message())
+            preconditionFailure(message)
         }
         self = value
     }
