@@ -8,6 +8,9 @@
         nonisolated(unsafe) static let two = Cardinal(2 as Swift.UInt)
         // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
         nonisolated(unsafe) static let numbers: [Swift.Int] = [1, 2, 3, 4, 5, 6, 7, 8]
+        // WHY: never mutated after init; one row of its distance fits the 1,024 bytes a temporary allocation takes from
+        // the stack, and two rows in one allocation do not.
+        nonisolated(unsafe) static let hundred = [Swift.Int](0..<100)
         // WHY: allocated once and never freed; the pointer calls read and write its eight integers.
         nonisolated(unsafe) static let storage: UnsafeMutableBufferPointer<Swift.Int> = {
             let buffer = UnsafeMutableBufferPointer<Swift.Int>.allocate(capacity: 8)
@@ -87,6 +90,13 @@
         func `Swift::Collection.distance(levenshtein:)`() {
             Self.record("Swift::Collection.distance(levenshtein:)", expected: 0) {
                 Benchmark.consume(Self.numbers.distance(levenshtein: Self.numbers))
+            }
+        }
+
+        @Test
+        func `Swift::Collection.distance(optimalStringAlignment:)`() {
+            Self.record("Swift::Collection.distance(optimalStringAlignment:)", expected: 0) {
+                Benchmark.consume(Self.hundred.distance(optimalStringAlignment: Self.hundred))
             }
         }
 
