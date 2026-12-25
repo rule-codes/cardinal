@@ -36,6 +36,10 @@ let package = Package(
             url: "https://github.com/rule-codes/property",
             branch: "main"
         ),
+        .package(
+            url: "https://github.com/rule-codes/standard-library-extensions",
+            branch: "main"
+        ),
     ],
     targets: [
         .target(
@@ -47,6 +51,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Property", package: "property"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ],
             path: "Sources/Cardinal",
             swiftSettings: [
