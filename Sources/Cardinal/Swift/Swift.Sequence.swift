@@ -31,6 +31,12 @@ extension Swift::Sequence {
         var kept: [Element] = []
         var threshold: Element?
         let capacity = count > Int.max / 2 ? Int.max : count * 2
+        var source = makeIterator()
+        var next = source.next()
+        if next != nil {
+            let known = underestimatedCount
+            kept.reserveCapacity(Swift::min(capacity, known > 0 ? known : 32))
+        }
         func trim() throws(Failure) {
             try kept.sort(stablyIn: kept.startIndex..<kept.endIndex, by: areInIncreasingOrder)
             guard kept.count > count else { return }
@@ -40,16 +46,14 @@ extension Swift::Sequence {
                 kept.removeFirst(kept.count - count)
             }
         }
-        for element in self {
+        while let element = next {
+            defer { next = source.next() }
             if let threshold {
                 let admitted =
                     try least
                     ? areInIncreasingOrder(element, threshold)
                     : !areInIncreasingOrder(element, threshold)
                 guard admitted else { continue }
-            }
-            if kept.isEmpty {
-                kept.reserveCapacity(Swift::min(capacity, Swift::max(underestimatedCount, 32)))
             }
             kept.append(element)
             if kept.count == capacity {
