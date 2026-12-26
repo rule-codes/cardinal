@@ -31,7 +31,7 @@ extension Swift::Sequence {
         var kept: [Element] = []
         var threshold: Element?
         let capacity = count > Int.max / 2 ? Int.max : count * 2
-        kept.reserveCapacity(Swift::min(capacity, underestimatedCount))
+        kept.reserveCapacity(Swift::min(capacity, Swift::max(underestimatedCount, 32)))
         func trim() throws(Failure) {
             try kept.sort(stablyIn: kept.startIndex..<kept.endIndex, by: areInIncreasingOrder)
             guard kept.count > count else { return }

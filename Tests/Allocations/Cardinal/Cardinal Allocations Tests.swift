@@ -22,6 +22,13 @@
         nonisolated(unsafe) static let word: Swift.UInt = 0b1011
 
         @Test
+        func `Swift::Sequence.min(count:) of a sequence that is read once`() {
+            Self.record("Swift::Sequence.min(count:) of a sequence that is read once", expected: 1) {
+                Benchmark.consume(sequence(first: 1, next: { $0 < 8 ? $0 &+ 1 : nil }).min(count: Self.three))
+            }
+        }
+
+        @Test
         func `Cardinal.decodeAtomicRepresentation(_:)`() {
             Self.record("Cardinal.decodeAtomicRepresentation(_:)", expected: 0) {
                 Benchmark.consume(Cardinal.decodeAtomicRepresentation(Cardinal.encodeAtomicRepresentation(Self.three)))
