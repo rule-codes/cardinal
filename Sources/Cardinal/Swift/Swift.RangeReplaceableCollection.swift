@@ -6,13 +6,13 @@ extension Swift::RangeReplaceableCollection {
     public mutating func reserve(
         minimum minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        let capacity = Int(trapping: minimumCapacity.underlying, "Capacity is not representable as Int")
+        guard let capacity = Int(exactly: minimumCapacity.underlying) else { return }
         self.reserveCapacity(capacity)
     }
 
     @inlinable
-    public mutating func removeFirst(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+    public mutating func removeFirst(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) throws(Cardinal.Error) {
+        guard let length = Int(exactly: k.underlying), length <= count else { throw .underflow }
         self.removeFirst(length)
     }
 }

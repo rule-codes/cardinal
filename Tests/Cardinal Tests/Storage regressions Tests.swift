@@ -19,12 +19,12 @@ extension `Storage regressions Tests` {
     @Suite(.timeLimit(.minutes(1)))
     struct `Count adapters preserve storage and ownership boundaries` {
         @Test
-        func `reserve capacity cannot reinterpret a positive count`() async {
-            await #expect(processExitsWith: .failure) {
-                var collection = RecordingCollection()
-                collection.reserve(minimum: Cardinal(UInt.max))
-                precondition(collection.requestedCapacity == -1)
-            }
+        func `reserving asks for no room that no collection has`() {
+            var collection = RecordingCollection()
+            collection.reserve(minimum: Cardinal(UInt.max))
+            #expect(collection.requestedCapacity == nil)
+            collection.reserve(minimum: Cardinal(UInt(Int.max)))
+            #expect(collection.requestedCapacity == Int.max)
         }
 
         @Test

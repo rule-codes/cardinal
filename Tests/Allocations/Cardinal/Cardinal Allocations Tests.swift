@@ -10,16 +10,11 @@
         typealias Count = Tagged<Label, Cardinal>
         typealias Length = Tagged<Label, Magnitude<Cardinal>>
 
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let three = Cardinal(3 as Swift.UInt)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let count = Count(3 as Swift.UInt)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let size = Magnitude<Cardinal>(Cardinal(3 as Swift.UInt))
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let length = Length(_unchecked: Magnitude<Cardinal>(Cardinal(3 as Swift.UInt)))
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let word: Swift.UInt = 0b1011
+        static let three = Cardinal(3 as Swift.UInt)
+        static let count = Count(3 as Swift.UInt)
+        static let size = Magnitude<Cardinal>(Cardinal(3 as Swift.UInt))
+        static let length = Length(_unchecked: Magnitude<Cardinal>(Cardinal(3 as Swift.UInt)))
+        static let word: Swift.UInt = 0b1011
 
         @Test
         func `Swift::Sequence.min(count:) of a sequence that is read once`() {
@@ -114,7 +109,7 @@
 
         @Test
         func `Swift::UInt32.init(_:)`() {
-            Self.record("Swift::UInt32.init(_:)", expected: 0) { Benchmark.consume(Swift.UInt32(Self.count)) }
+            Self.record("Swift::UInt32.init(_:)", expected: 0) { do throws(Cardinal.Error) { Benchmark.consume(try Swift.UInt32(Self.count)) } catch {} }
         }
 
         @Test
@@ -174,20 +169,6 @@
         @Test
         func `Carrier.Protocol.one`() {
             Self.record("Carrier::Carrier.`Protocol`.one", expected: 0) { Benchmark.consume(Count.one) }
-        }
-
-        @Test
-        func `Tagged.+(_:_:)`() {
-            Self.record("Tagged.+(_:_:)", expected: 0) { Benchmark.consume(Self.length + Self.length) }
-        }
-
-        @Test
-        func `Tagged.+=(_:_:)`() {
-            Self.record("Tagged.+=(_:_:)", expected: 0) {
-                var length = Self.length
-                length += Self.length
-                Benchmark.consume(length)
-            }
         }
 
         @Test

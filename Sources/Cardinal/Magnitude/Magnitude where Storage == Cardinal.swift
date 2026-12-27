@@ -15,16 +15,6 @@ extension Magnitude::Magnitude where Storage == Cardinal {
     }
 
     @inlinable
-    public static func + (lhs: Self, rhs: Self) -> Self {
-        do { return try lhs.add.exact(rhs) } catch {
-            preconditionFailure("Magnitude overflow in addition")
-        }
-    }
-
-    @inlinable
-    public static func += (lhs: inout Self, rhs: Self) { lhs = lhs + rhs }
-
-    @inlinable
     public var add: Property<Addition, Self> { Property(self) }
 
     @inlinable

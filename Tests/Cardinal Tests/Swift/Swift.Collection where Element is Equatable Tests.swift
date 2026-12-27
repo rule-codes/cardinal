@@ -61,6 +61,15 @@ struct `Swift.Collection where Element is Equatable Tests` {
     }
 
     @Test
+    func `Two repetitions of any length have the distance of their counts`() {
+        for (source, target) in [(0, 200), (200, 0), (150, 200)] {
+            let distance = Cardinal(Swift.UInt(Swift.max(source, target) - Swift.min(source, target)))
+            #expect(repeatElement(1, count: source).distance(levenshtein: repeatElement(1, count: target)) == distance)
+            #expect(repeatElement(1, count: source).distance(optimalStringAlignment: repeatElement(1, count: target)) == distance)
+        }
+    }
+
+    @Test
     func `The optimal string alignment distance of seeded texts is that of its recursive definition`() {
         var state: Swift.UInt64 = 6001
         func random(below bound: Swift.UInt64) -> Swift.UInt64 {

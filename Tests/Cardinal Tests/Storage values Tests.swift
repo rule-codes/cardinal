@@ -19,14 +19,14 @@ enum `Storage values Tests` {}
 extension `Storage values Tests` {
     @Suite struct `Representable storage counts retain existing behavior` {
         @Test(arguments: [0 as UInt, 1, 3])
-        func `repetition accepts bare tagged and custom counts`(raw: UInt) {
+        func `repetition accepts bare tagged and custom counts`(raw: UInt) throws {
             let bare = Cardinal(raw)
             let tagged = Tagged<StorageDomain, Cardinal>(bare)
             let custom = Count<StorageDomain>(bare)
-            #expect(Array(repeating: 7, count: tagged) == Array(repeating: 7, count: Int(raw)))
-            #expect(ContiguousArray(repeating: 7, count: custom).count == Int(raw))
+            #expect(try Array(repeating: 7, count: tagged) == Array(repeating: 7, count: Int(raw)))
+            #expect(try ContiguousArray(repeating: 7, count: custom).count == Int(raw))
             #expect(
-                String(repeating: "ab", count: bare) == String(repeating: "ab", count: Int(raw))
+                try String(repeating: "ab", count: bare) == String(repeating: "ab", count: Int(raw))
             )
         }
 
@@ -83,12 +83,12 @@ extension `Storage values Tests` {
         }
 
         @Test
-        func `reserve and removal preserve collection values`() {
+        func `reserve and removal preserve collection values`() throws {
             let two = Tagged<StorageDomain, Cardinal>(Cardinal(2))
             var values = [10, 20, 30, 40]
             values.reserve(minimum: two)
-            values.removeFirst(two)
-            values.removeLast(Cardinal(1))
+            try values.removeFirst(two)
+            try values.removeLast(Cardinal(1))
             #expect(values == [30])
             var set = Set<Int>(minimumCapacity: two)
             set.insert(3)
@@ -219,12 +219,12 @@ extension `Storage values Tests` {
         }
 
         @Test
-        func `output spans append remove and finalize typed counts`() {
+        func `output spans append remove and finalize typed counts`() throws {
             let buffer = unsafe UnsafeMutableBufferPointer<Int>.allocate(capacity: Cardinal(3))
             var output = unsafe OutputSpan(buffer: buffer, initializedCount: Cardinal.zero)
-            output.append(repeating: 7, count: Cardinal(2))
-            output.removeLast(Count<StorageDomain>(Cardinal(1)))
-            output.append(repeating: 9, count: Tagged<StorageDomain, Cardinal>(Cardinal(1)))
+            try output.append(repeating: 7, count: Cardinal(2))
+            try output.removeLast(Count<StorageDomain>(Cardinal(1)))
+            try output.append(repeating: 9, count: Tagged<StorageDomain, Cardinal>(Cardinal(1)))
             let initialized = unsafe output.finalize(for: buffer)
             #expect(initialized == 2)
             #expect(unsafe buffer[0] == 7)

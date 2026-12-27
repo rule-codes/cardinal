@@ -6,7 +6,7 @@ extension Swift::Collection {
     public __consuming func prefix(
         _ maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(clamping: maxLength.underlying)
+        let length = Int(Swift::min(maxLength.underlying.rawValue, UInt(Int.max)))
         return self.prefix(length)
     }
 
@@ -14,7 +14,7 @@ extension Swift::Collection {
     public __consuming func suffix(
         _ maxLength: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(clamping: maxLength.underlying)
+        let length = Int(Swift::min(maxLength.underlying.rawValue, UInt(Int.max)))
         return self.suffix(length)
     }
 
@@ -22,13 +22,13 @@ extension Swift::Collection {
     public __consuming func dropFirst(
         _ k: some Carrier::Carrier.`Protocol`<Cardinal>
     ) -> SubSequence {
-        let length = Int(clamping: k.underlying)
+        let length = Int(Swift::min(k.underlying.rawValue, UInt(Int.max)))
         return self.dropFirst(length)
     }
 
     @inlinable
     public __consuming func dropLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) -> SubSequence {
-        let length = Int(clamping: k.underlying)
+        let length = Int(Swift::min(k.underlying.rawValue, UInt(Int.max)))
         return self.dropLast(length)
     }
 

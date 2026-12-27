@@ -65,8 +65,24 @@ extension Cardinal {
 
 extension Cardinal {
     @inlinable
-    public init<T: UnsignedInteger>(_ value: T) {
+    public init(_ value: UInt8) {
         self.init(UInt(value))
+    }
+
+    @inlinable
+    public init(_ value: UInt16) {
+        self.init(UInt(value))
+    }
+
+    @inlinable
+    public init(_ value: UInt32) {
+        self.init(UInt(value))
+    }
+
+    @inlinable
+    public init<T: UnsignedInteger>(_ value: T) throws(Self.Error) {
+        guard let value = UInt(exactly: value) else { throw .overflow }
+        self.init(value)
     }
 }
 

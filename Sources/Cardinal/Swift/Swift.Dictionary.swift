@@ -6,13 +6,12 @@ extension Swift::Dictionary {
     public mutating func reserve(
         minimum minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>
     ) {
-        let capacity = Int(trapping: minimumCapacity.underlying, "Capacity is not representable as Int")
+        guard let capacity = Int(exactly: minimumCapacity.underlying) else { return }
         self.reserveCapacity(capacity)
     }
 
     @inlinable
     public init(minimumCapacity: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        let capacity = Int(trapping: minimumCapacity.underlying, "Capacity is not representable as Int")
-        self.init(minimumCapacity: capacity)
+        self.init(minimumCapacity: Int(exactly: minimumCapacity.underlying) ?? 0)
     }
 }

@@ -39,11 +39,11 @@ extension Swift::Sequence {
         }
         func trim() throws(Failure) {
             try kept.sort(stably: areInIncreasingOrder)
-            guard kept.count > count else { return }
+            let excess = Swift::max(0, kept.count - count)
             if least {
-                kept.removeLast(kept.count - count)
+                kept.removeLast(excess)
             } else {
-                kept.removeFirst(kept.count - count)
+                kept.removeFirst(excess)
             }
         }
         while let element = next {

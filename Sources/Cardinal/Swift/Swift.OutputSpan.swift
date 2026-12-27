@@ -18,8 +18,8 @@ extension Swift::OutputSpan where Element: ~Copyable {
 
     @inlinable
     @_lifetime(self: copy self)
-    public mutating func removeLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) {
-        let length = Int(trapping: k.underlying, "Count is not representable as Int")
+    public mutating func removeLast(_ k: some Carrier::Carrier.`Protocol`<Cardinal>) throws(Cardinal.Error) {
+        guard let length = Int(exactly: k.underlying), length <= count else { throw .underflow }
         removeLast(length)
     }
 }
@@ -31,8 +31,8 @@ extension Swift::OutputSpan {
     public mutating func append(
         repeating repeatedValue: Element,
         count: some Carrier::Carrier.`Protocol`<Cardinal>
-    ) {
-        let length = Int(trapping: count.underlying, "Count is not representable as Int")
+    ) throws(Cardinal.Error) {
+        guard let length = Int(exactly: count.underlying), length <= freeCapacity else { throw .overflow }
         append(repeating: repeatedValue, count: length)
     }
 }

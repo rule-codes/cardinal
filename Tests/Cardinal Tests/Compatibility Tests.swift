@@ -55,26 +55,26 @@ extension `Compatibility Tests` {
         }
 
         @Test
-        func `custom carriers retain explicit integer conversion semantics`() {
+        func `custom carriers retain explicit integer conversion semantics`() throws {
             let large = Count<Elements>(Cardinal(UInt.max))
             #expect(Int(bitPattern: large) == -1)
-            #expect(UInt32(Count<Elements>(Cardinal(UInt(UInt32.max)))) == UInt32.max)
+            #expect(try UInt32(Count<Elements>(Cardinal(UInt(UInt32.max)))) == UInt32.max)
         }
 
         @Test
-        func `collections accept domain typed counts and oversized representable slices`() {
+        func `collections accept domain typed counts and oversized representable slices`() throws {
             let two = Count<Elements>(Cardinal(2))
             let large = Count<Elements>(Cardinal(UInt(Int.max)))
-            var values = Array(repeating: 7, count: two)
+            var values = try Array(repeating: 7, count: two)
             #expect(values == [7, 7])
-            #expect(ContiguousArray(repeating: 7, count: two) == [7, 7])
+            #expect(try ContiguousArray(repeating: 7, count: two) == [7, 7])
             #expect(Array(values.prefix(large)) == values)
             #expect(values.dropFirst(large).isEmpty)
             values.reserve(minimum: two)
-            values.removeFirst(Count<Elements>.one)
-            values.removeLast(Count<Elements>.one)
+            try values.removeFirst(Count<Elements>.one)
+            try values.removeLast(Count<Elements>.one)
             #expect(values.isEmpty)
-            #expect(String(repeating: "a", count: two) == "aa")
+            #expect(try String(repeating: "a", count: two) == "aa")
         }
 
         @Test(arguments: [false, true])

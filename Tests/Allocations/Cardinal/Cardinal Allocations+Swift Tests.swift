@@ -4,39 +4,26 @@
     import Testing
 
     extension Allocations {
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let two = Cardinal(2 as Swift.UInt)
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let numbers: [Swift.Int] = [1, 2, 3, 4, 5, 6, 7, 8]
-        // WHY: never mutated after init; one row of its distance fits the 1,024 bytes a temporary allocation takes from
-        // the stack, and two rows in one allocation do not.
-        nonisolated(unsafe) static let hundred = [Swift.Int](0..<100)
-        // WHY: allocated once and never freed; the pointer calls read and write its eight integers.
-        nonisolated(unsafe) static let storage: UnsafeMutableBufferPointer<Swift.Int> = {
+        static let two = Cardinal(2 as Swift.UInt)
+        static let numbers: [Swift.Int] = [1, 2, 3, 4, 5, 6, 7, 8]
+        static let hundred = [Swift.Int](0..<100)
+        static func integers(_ value: Swift.Int) -> UnsafeMutableBufferPointer<Swift.Int> {
             let buffer = UnsafeMutableBufferPointer<Swift.Int>.allocate(capacity: 8)
-            buffer.initialize(repeating: 0)
+            buffer.initialize(repeating: value)
             return buffer
-        }()
-        // WHY: allocated once and never freed; the pointer calls copy from its eight integers.
-        nonisolated(unsafe) static let source: UnsafeMutableBufferPointer<Swift.Int> = {
-            let buffer = UnsafeMutableBufferPointer<Swift.Int>.allocate(capacity: 8)
-            buffer.initialize(repeating: 1)
-            return buffer
-        }()
-
-        static var start: UnsafeMutablePointer<Swift.Int> { Self.storage.baseAddress! }
+        }
 
         @Test
         func `Swift::Array.init(repeating:count:)`() {
             Self.record("Swift::Array.init(repeating:count:)", expected: 1) {
-                Benchmark.consume([Swift.Int](repeating: 1, count: Self.two))
+                do throws(Cardinal.Error) { Benchmark.consume(try [Swift.Int](repeating: 1, count: Self.two)) } catch {}
             }
         }
 
         @Test
         func `Swift::ContiguousArray.init(repeating:count:)`() {
             Self.record("Swift::ContiguousArray.init(repeating:count:)", expected: 1) {
-                Benchmark.consume(ContiguousArray<Swift.Int>(repeating: 1, count: Self.two))
+                do throws(Cardinal.Error) { Benchmark.consume(try ContiguousArray<Swift.Int>(repeating: 1, count: Self.two)) } catch {}
             }
         }
 
@@ -67,7 +54,7 @@
         @Test
         func `Swift::String.init(repeating:count:)`() {
             Self.record("Swift::String.init(repeating:count:)", expected: 1) {
-                Benchmark.consume(Swift.String(repeating: "ab", count: Self.two))
+                do throws(Cardinal.Error) { Benchmark.consume(try Swift.String(repeating: "ab", count: Self.two)) } catch {}
             }
         }
 
@@ -109,7 +96,7 @@
         func `Swift::BidirectionalCollection.removeLast(_:)`() {
             Self.record("Swift::BidirectionalCollection.removeLast(_:)", expected: 1) {
                 var numbers = Self.numbers
-                numbers.removeLast(Self.two)
+                do throws(Cardinal.Error) { try numbers.removeLast(Self.two) } catch {}
                 Benchmark.consume(numbers)
             }
         }
@@ -118,7 +105,7 @@
         func `Swift::RangeReplaceableCollection.removeFirst(_:)`() {
             Self.record("Swift::RangeReplaceableCollection.removeFirst(_:)", expected: 1) {
                 var numbers = Self.numbers
-                numbers.removeFirst(Self.two)
+                do throws(Cardinal.Error) { try numbers.removeFirst(Self.two) } catch {}
                 Benchmark.consume(numbers)
             }
         }
@@ -166,8 +153,11 @@
 
         @Test
         func `Swift::Span.init(_unsafeStart:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::Span.init(_unsafeStart:count:)", expected: 0) {
-                let span = Span(_unsafeStart: UnsafePointer(Self.start), count: Self.two)
+                let span = Span(_unsafeStart: UnsafePointer(start), count: Self.two)
                 Benchmark.consume(span.count)
             }
         }
@@ -202,112 +192,151 @@
 
         @Test
         func `Swift::MutableSpan.init(_unsafeStart:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableSpan.init(_unsafeStart:count:)", expected: 0) {
-                let span = MutableSpan(_unsafeStart: Self.start, count: Self.two)
+                let span = MutableSpan(_unsafeStart: start, count: Self.two)
                 Benchmark.consume(span.count)
             }
         }
 
         @Test
         func `Swift::MutableSpan.extracting(first:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableSpan.extracting(first:)", expected: 0) {
-                var span = MutableSpan(_unsafeStart: Self.start, count: 8)
+                var span = MutableSpan(_unsafeStart: start, count: 8)
                 Benchmark.consume(span.extracting(first: Self.two).count)
             }
         }
 
         @Test
         func `Swift::MutableSpan.extracting(last:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableSpan.extracting(last:)", expected: 0) {
-                var span = MutableSpan(_unsafeStart: Self.start, count: 8)
+                var span = MutableSpan(_unsafeStart: start, count: 8)
                 Benchmark.consume(span.extracting(last: Self.two).count)
             }
         }
 
         @Test
         func `Swift::MutableSpan.extracting(droppingFirst:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableSpan.extracting(droppingFirst:)", expected: 0) {
-                var span = MutableSpan(_unsafeStart: Self.start, count: 8)
+                var span = MutableSpan(_unsafeStart: start, count: 8)
                 Benchmark.consume(span.extracting(droppingFirst: Self.two).count)
             }
         }
 
         @Test
         func `Swift::MutableSpan.extracting(droppingLast:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableSpan.extracting(droppingLast:)", expected: 0) {
-                var span = MutableSpan(_unsafeStart: Self.start, count: 8)
+                var span = MutableSpan(_unsafeStart: start, count: 8)
                 Benchmark.consume(span.extracting(droppingLast: Self.two).count)
             }
         }
 
         @Test
         func `Swift::RawSpan.init(_unsafeStart:byteCount:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::RawSpan.init(_unsafeStart:byteCount:)", expected: 0) {
-                let span = RawSpan(_unsafeStart: UnsafeRawPointer(Self.start), byteCount: Self.two)
+                let span = RawSpan(_unsafeStart: UnsafeRawPointer(start), byteCount: Self.two)
                 Benchmark.consume(span.byteCount)
             }
         }
 
         @Test
         func `Swift::MutableRawSpan.init(_unsafeStart:byteCount:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::MutableRawSpan.init(_unsafeStart:byteCount:)", expected: 0) {
-                let span = MutableRawSpan(_unsafeStart: UnsafeMutableRawPointer(Self.start), byteCount: Self.two)
+                let span = MutableRawSpan(_unsafeStart: UnsafeMutableRawPointer(start), byteCount: Self.two)
                 Benchmark.consume(span.byteCount)
             }
         }
 
         @Test
         func `Swift::OutputSpan.init(buffer:initializedCount:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
             Self.record("Swift::OutputSpan.init(buffer:initializedCount:)", expected: 0) {
-                var output = OutputSpan(buffer: Self.storage, initializedCount: Self.two)
+                var output = OutputSpan(buffer: storage, initializedCount: Self.two)
                 Benchmark.consume(output.count)
-                Benchmark.consume(output.finalize(for: Self.storage))
+                Benchmark.consume(output.finalize(for: storage))
             }
         }
 
         @Test
         func `Swift::OutputSpan.append(repeating:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
             Self.record("Swift::OutputSpan.append(repeating:count:)", expected: 0) {
-                var output = OutputSpan(buffer: Self.storage, initializedCount: 0)
-                output.append(repeating: 1, count: Self.two)
-                Benchmark.consume(output.finalize(for: Self.storage))
+                var output = OutputSpan(buffer: storage, initializedCount: 0)
+                do throws(Cardinal.Error) { try output.append(repeating: 1, count: Self.two) } catch {}
+                Benchmark.consume(output.finalize(for: storage))
             }
         }
 
         @Test
         func `Swift::OutputSpan.removeLast(_:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
             Self.record("Swift::OutputSpan.removeLast(_:)", expected: 0) {
-                var output = OutputSpan(buffer: Self.storage, initializedCount: 4)
-                output.removeLast(Self.two)
-                Benchmark.consume(output.finalize(for: Self.storage))
+                var output = OutputSpan(buffer: storage, initializedCount: 4)
+                do throws(Cardinal.Error) { try output.removeLast(Self.two) } catch {}
+                Benchmark.consume(output.finalize(for: storage))
             }
         }
 
         @Test
         func `Swift::UnsafeBufferPointer.init(start:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::UnsafeBufferPointer.init(start:count:)", expected: 0) {
-                Benchmark.consume(UnsafeBufferPointer(start: UnsafePointer(Self.start), count: Self.two).count)
+                Benchmark.consume(UnsafeBufferPointer(start: UnsafePointer(start), count: Self.two).count)
             }
         }
 
         @Test
         func `Swift::UnsafeMutableBufferPointer.init(start:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::UnsafeMutableBufferPointer.init(start:count:)", expected: 0) {
-                Benchmark.consume(UnsafeMutableBufferPointer(start: Self.start, count: Self.two).count)
+                Benchmark.consume(UnsafeMutableBufferPointer(start: start, count: Self.two).count)
             }
         }
 
         @Test
         func `Swift::UnsafeRawBufferPointer.init(start:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::UnsafeRawBufferPointer.init(start:count:)", expected: 0) {
-                Benchmark.consume(UnsafeRawBufferPointer(start: UnsafeRawPointer(Self.start), count: Self.two).count)
+                Benchmark.consume(UnsafeRawBufferPointer(start: UnsafeRawPointer(start), count: Self.two).count)
             }
         }
 
         @Test
         func `Swift::UnsafeMutableRawBufferPointer.init(start:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
             Self.record("Swift::UnsafeMutableRawBufferPointer.init(start:count:)", expected: 0) {
-                Benchmark.consume(UnsafeMutableRawBufferPointer(start: UnsafeMutableRawPointer(Self.start), count: Self.two).count)
+                Benchmark.consume(UnsafeMutableRawBufferPointer(start: UnsafeMutableRawPointer(start), count: Self.two).count)
             }
         }
 
@@ -331,17 +360,27 @@
 
         @Test
         func `Swift::UnsafeMutablePointer.initialize(from:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
+            let source = Self.integers(1)
+            defer { source.deallocate() }
             Self.record("Swift::UnsafeMutablePointer.initialize(from:count:)", expected: 0) {
-                Self.start.initialize(from: UnsafePointer(Self.source.baseAddress!), count: Self.two)
-                Benchmark.consume(Self.start.pointee)
+                start.initialize(from: UnsafePointer(source.baseAddress!), count: Self.two)
+                Benchmark.consume(start.pointee)
             }
         }
 
         @Test
         func `Swift::UnsafeMutablePointer.moveInitialize(from:count:)`() {
+            let storage = Self.integers(0)
+            defer { storage.deallocate() }
+            let start = storage.baseAddress!
+            let source = Self.integers(1)
+            defer { source.deallocate() }
             Self.record("Swift::UnsafeMutablePointer.moveInitialize(from:count:)", expected: 0) {
-                Self.start.moveInitialize(from: Self.source.baseAddress!, count: Self.two)
-                Benchmark.consume(Self.start.pointee)
+                start.moveInitialize(from: source.baseAddress!, count: Self.two)
+                Benchmark.consume(start.pointee)
             }
         }
     }

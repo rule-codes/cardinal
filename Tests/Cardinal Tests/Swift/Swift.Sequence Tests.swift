@@ -76,4 +76,12 @@ struct `Swift.Sequence Tests` {
         #expect(numbers.max(count: 2) == [2, 3])
         #expect(numbers.min(count: .max) == [1, 1, 2, 3])
     }
+
+    @Test
+    func `a sequence that does not know its length gives the same few`() {
+        let numbers = sequence(first: 40, next: { $0 > 1 ? $0 - 1 : nil })
+        #expect(numbers.underestimatedCount == 0)
+        #expect(numbers.min(count: 3) == [1, 2, 3])
+        #expect(numbers.max(count: 3) == [38, 39, 40])
+    }
 }

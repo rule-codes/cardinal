@@ -18,7 +18,7 @@ func `magnitude arithmetic delegates while preserving the value role`() throws {
     let maximum = Magnitude<Cardinal>(Cardinal.max)
     let sum: Magnitude<Cardinal> = try three.add.exact(five)
     #expect(sum.value == Cardinal(8))
-    #expect(three + five == sum)
+    #expect(try three.add.exact(five) == sum)
     #expect(try five.subtract.exact(three).value == Cardinal(2))
     #expect(three.subtract.saturating(five) == .zero)
     #expect(maximum.add.saturating(three) == maximum)
