@@ -38,7 +38,7 @@ extension Swift::Sequence {
             kept.reserveCapacity(Swift::min(capacity, known > 0 ? known : 32))
         }
         func trim() throws(Failure) {
-            try kept.sort(stablyIn: kept.startIndex..<kept.endIndex, by: areInIncreasingOrder)
+            try kept.sort(stably: areInIncreasingOrder)
             guard kept.count > count else { return }
             if least {
                 kept.removeLast(kept.count - count)
