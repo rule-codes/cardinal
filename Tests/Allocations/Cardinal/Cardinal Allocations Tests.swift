@@ -128,20 +128,6 @@
         }
 
         @Test
-        func `Carrier.Protocol.+(_:_:)`() {
-            Self.record("Carrier::Carrier.`Protocol`.+(_:_:)", expected: 0) { Benchmark.consume(Self.count + Self.count) }
-        }
-
-        @Test
-        func `Carrier.Protocol.+=(_:_:)`() {
-            Self.record("Carrier::Carrier.`Protocol`.+=(_:_:)", expected: 0) {
-                var count = Self.count
-                count += Self.count
-                Benchmark.consume(count)
-            }
-        }
-
-        @Test
         func `Carrier.Protocol.add`() {
             Self.record("Carrier::Carrier.`Protocol`.add", expected: 0) { Benchmark.consume(Self.count.add) }
         }

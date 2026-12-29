@@ -8,10 +8,9 @@ func `saturating addition clamps at the maximum`() {
     #expect(maximum.add.saturating(one) == maximum)
 }
 
-@Test(.timeLimit(.minutes(1)))
-func `plus traps on an overflowing sum that is used`() async {
-    await #expect(processExitsWith: .failure) {
-        let sum = Cardinal.max + .one
-        print(sum)
-    }
+@Test
+func `exact addition refuses a sum above the maximum`() throws(Cardinal.Error) {
+    let below = Cardinal(UInt.max - 1)
+    #expect(try below.add.exact(.one) == .max)
+    #expect(throws: Cardinal.Error.overflow) { try Cardinal.max.add.exact(.one) }
 }

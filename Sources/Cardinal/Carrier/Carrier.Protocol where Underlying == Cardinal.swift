@@ -24,16 +24,6 @@ extension Carrier::Carrier.`Protocol` where Underlying == Cardinal {
 extension Carrier::Carrier.`Protocol` where Underlying == Cardinal {
 
     @inlinable
-    public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(lhs.underlying + rhs.underlying)
-    }
-
-    @inlinable
-    public static func += (lhs: inout Self, rhs: Self) {
-        lhs = lhs + rhs
-    }
-
-    @inlinable
     public var add: Property::Property<Addition, Self> { Property::Property(self) }
 
     @inlinable

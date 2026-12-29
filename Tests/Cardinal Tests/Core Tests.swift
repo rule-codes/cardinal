@@ -6,8 +6,8 @@ enum `Core Tests` {}
 
 extension `Core Tests` {
     @Suite struct `Core cardinal values` {
-        @Test func `counts add without domain tagging`() {
-            #expect(Cardinal(UInt(2)) + Cardinal(UInt(3)) == Cardinal(UInt(5)))
+        @Test func `counts add without domain tagging`() throws(Cardinal.Error) {
+            #expect(try Cardinal(UInt(2)).add.exact(Cardinal(UInt(3))) == Cardinal(UInt(5)))
         }
 
         @Test func `the exact conversion to Int is the count up to Int.max and nil above it`() {

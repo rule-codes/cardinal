@@ -6,13 +6,6 @@ import Testing
 private enum UserCount {}
 
 @Test
-func `plus equals accumulates a bare count`() {
-    var count = Cardinal(2)
-    count += Cardinal(3)
-    #expect(count == Cardinal(5))
-}
-
-@Test
 func `tagged magnitude arithmetic stays in its domain`() throws(Cardinal.Error) {
     let three = Tagged<UserCount, Magnitude<Cardinal>>(_unchecked: Magnitude<Cardinal>(Cardinal(3)))
     let five = Tagged<UserCount, Magnitude<Cardinal>>(_unchecked: Magnitude<Cardinal>(Cardinal(5)))

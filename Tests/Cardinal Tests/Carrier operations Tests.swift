@@ -43,10 +43,10 @@ extension `Carrier operations Tests` {
         func `custom carriers preserve counts and arithmetic domains`() throws(Cardinal.Error) {
             typealias Size = Count<Elements>
             var count = Size.zero
-            count += .one
+            count = try count.add.exact(.one)
             #expect(count.cardinal == Cardinal(1 as UInt))
             #expect(count.count == Cardinal(1 as UInt))
-            #expect(count + .one == Size(Cardinal(2 as UInt)))
+            #expect(try count.add.exact(.one) == Size(Cardinal(2 as UInt)))
             let addition: Property::Property<Addition, Size> = count.add
             let subtraction: Property::Property<Subtraction, Size> = count.subtract
             #expect(try addition(.one) == Size(Cardinal(2 as UInt)))

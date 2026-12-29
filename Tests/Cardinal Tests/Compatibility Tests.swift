@@ -44,10 +44,10 @@ extension `Compatibility Tests` {
         func `custom carriers preserve counts and arithmetic domains`() throws(Cardinal.Error) {
             typealias Size = Count<Elements>
             var count = Size.zero
-            count += .one
+            count = try count.add.exact(.one)
             #expect(count.cardinal == Cardinal(1))
             #expect(count.count == Cardinal(1))
-            #expect(count + .one == Size(Cardinal(2)))
+            #expect(try count.add.exact(.one) == Size(Cardinal(2)))
             let addition: Property::Property<Addition, Size> = count.add
             let subtraction: Property::Property<Subtraction, Size> = count.subtract
             #expect(try addition(.one) == Size(Cardinal(2)))

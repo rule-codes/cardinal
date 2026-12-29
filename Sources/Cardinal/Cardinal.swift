@@ -26,18 +26,6 @@ extension Cardinal {
 extension Cardinal {
 
     @inlinable
-    public static func + (lhs: Self, rhs: Self) -> Self {
-        let result = lhs.rawValue.addingReportingOverflow(rhs.rawValue)
-        precondition(!result.overflow, "Cardinal overflow in addition")
-        return Cardinal(result.partialValue)
-    }
-
-    @inlinable
-    public static func += (lhs: inout Self, rhs: Self) {
-        lhs = lhs + rhs
-    }
-
-    @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.rawValue == rhs.rawValue
     }

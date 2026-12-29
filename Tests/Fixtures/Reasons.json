@@ -1,119 +1,119 @@
 [
   {
     "place": "Sources/Cardinal/Swift/Swift.Array.swift init call",
-    "digest": "d96c52869044b165-054097546150bbb5",
+    "digest": "d96c52869044b165-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the capacity has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.ContiguousArray.swift init call",
-    "digest": "c6f9d515adee5f08-054097546150bbb5",
+    "digest": "c6f9d515adee5f08-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the capacity has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Int.swift init precondition",
-    "digest": "ce7033ab2d9940f0-90a6ca14a5a163fc",
+    "digest": "ce7033ab2d9940f0-f1a3076691b8e617",
     "claim": "precondition",
     "reason": "Only declarations marked @unsafe call this internal initializer, and each states that its count fits in an Int; the closure of init(unsafeUninitializedCapacity:initializingWith:) states it for the count it writes. The exit tests in 'Storage limits Tests' hold the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.MutableRawSpan.swift init call",
-    "digest": "3bb7cc4cd0dba32d-c3720230aab2f2a8",
+    "digest": "3bb7cc4cd0dba32d-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.MutableSpan.swift init call",
-    "digest": "d466872f9e509491-c3720230aab2f2a8",
+    "digest": "d466872f9e509491-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.OutputSpan.swift init call",
-    "digest": "a13102ea6d97dee1-c3720230aab2f2a8",
+    "digest": "a13102ea6d97dee1-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.RawSpan.swift init call",
-    "digest": "e242e304cf46b9fc-c3720230aab2f2a8",
+    "digest": "e242e304cf46b9fc-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Span.swift init call",
-    "digest": "71a9d70156ec8dc7-c3720230aab2f2a8",
+    "digest": "71a9d70156ec8dc7-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeBufferPointer.swift init call",
-    "digest": "2a7384389073a4d0-c3720230aab2f2a8",
+    "digest": "2a7384389073a4d0-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableBufferPointer.swift init call",
-    "digest": "4356fbed89dce061-c3720230aab2f2a8",
+    "digest": "4356fbed89dce061-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableBufferPointer.swift allocate call",
-    "digest": "ba62a7e0c80804f8-c3720230aab2f2a8",
+    "digest": "ba62a7e0c80804f8-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the capacity has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutablePointer.swift initialize call",
-    "digest": "6a5a6dc383092271-c3720230aab2f2a8",
+    "digest": "6a5a6dc383092271-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutablePointer.swift moveInitialize call",
-    "digest": "d3ad0a674771ff34-c3720230aab2f2a8",
+    "digest": "d3ad0a674771ff34-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableRawBufferPointer.swift init call",
-    "digest": "77bc9e089827865c-c3720230aab2f2a8",
+    "digest": "77bc9e089827865c-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableRawBufferPointer.swift allocate call",
-    "digest": "872690e11703e0a0-c3720230aab2f2a8",
+    "digest": "872690e11703e0a0-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableRawBufferPointer.swift allocate call",
-    "digest": "5a28ebc9cb46e7ac-c3720230aab2f2a8",
+    "digest": "5a28ebc9cb46e7ac-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the alignment has to fit in an Int. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeRawBufferPointer.swift init call",
-    "digest": "4534543585376853-c3720230aab2f2a8",
+    "digest": "4534543585376853-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the count has to fit in an Int, as no memory is larger. Int(exactly:) is the way to check first. The exit test 'large counts fail at the exact conversion boundary' holds the first count that stops.",
     "writer": 9891
@@ -127,21 +127,21 @@
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Array.swift init unseen",
-    "digest": "ca5960ddf3c9b5b7-054097546150bbb5",
+    "digest": "ca5960ddf3c9b5b7-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the closure writes at most the capacity as its count. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Array.swift init call",
-    "digest": "d17edce22d59a940-054097546150bbb5",
+    "digest": "d17edce22d59a940-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the closure writes at most the capacity as its count. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.BidirectionalCollection where Self is RangeReplaceableCollection.swift removeLast precondition",
-    "digest": "8598e8bf4fe74617-5b48f95d1681ea34",
+    "digest": "8598e8bf4fe74617-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is from 0 up to the number of elements.",
     "writer": 9891
@@ -168,92 +168,64 @@
     "writer": 9891
   },
   {
-    "place": "Sources/Cardinal/Swift/Swift.Collection where Element is Equatable.swift row unseen",
-    "digest": "1cff9c62245e2717-567ef9a9299ca8a1",
+    "place": "Sources/Cardinal/Swift/Swift.Collection where Element is Equatable.swift row precondition",
+    "digest": "09810e3bed4ffb8a-567ef9a9299ca8a1",
     "claim": "safe",
-    "reason": "Only distance(levenshtein:) and distance(optimalStringAlignment:) call row(_:_:), with the count of a collection or of a span, which is never negative. The closure fills the span until isFull.",
+    "reason": "Only distance(levenshtein:) and distance(optimalStringAlignment:) call row(_:_:), with the count of a collection or of a span, which is never negative. A row too large for its bytes to fit in an Int is larger than any memory, and exhausted memory is not counted. The closure fills the span until isFull.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Collection.swift forEach index",
-    "digest": "0fd4a4d72968f3a6-5b48f95d1681ea34",
+    "digest": "0fd4a4d72968f3a6-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "start is startIndex or an end the loop made, and the loop runs only while start != endIndex. step comes from Swift.max(1, ...), so it goes forward, and limitedBy stops it at endIndex.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Collection.swift forEach index",
-    "digest": "6a465e472317f128-5b48f95d1681ea34",
+    "digest": "6a465e472317f128-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "end is index(start, offsetBy: step, limitedBy: endIndex) with a step of at least 1, or endIndex, so start <= end <= endIndex, and start is an index of this collection.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.Collection.swift forEach range",
-    "digest": "9114701c8e589680-5b48f95d1681ea34",
+    "digest": "9114701c8e589680-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "end is index(start, offsetBy: step, limitedBy: endIndex) with a step of at least 1, or endIndex, so start <= end <= endIndex, and start is an index of this collection.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.ContiguousArray.swift init unseen",
-    "digest": "ba05b0884d06c333-054097546150bbb5",
+    "digest": "ba05b0884d06c333-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the closure writes at most the capacity as its count. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.ContiguousArray.swift init call",
-    "digest": "fee976a4be7d0457-054097546150bbb5",
+    "digest": "fee976a4be7d0457-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the closure writes at most the capacity as its count. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
     "writer": 9891
   },
   {
-    "place": "Sources/Cardinal/Swift/Swift.MutableSpan.swift extracting unseen",
-    "digest": "af9242ef54f7d17b-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.MutableSpan.swift extracting unseen",
-    "digest": "93ae7ce44dff5f18-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.MutableSpan.swift extracting unseen",
-    "digest": "a411d64bca5681fa-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.MutableSpan.swift extracting unseen",
-    "digest": "0ac6aaf274b18dc2-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
     "place": "Sources/Cardinal/Swift/Swift.OutputSpan.swift removeLast precondition",
-    "digest": "70913c5cb0796c7d-5b48f95d1681ea34",
+    "digest": "70913c5cb0796c7d-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is never negative.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.OutputSpan.swift append precondition",
-    "digest": "1c7baca8b60f3b7d-5b48f95d1681ea34",
+    "digest": "1c7baca8b60f3b7d-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "The guard before it throws unless length <= freeCapacity, and length comes from Int(exactly:) of an unsigned count, so it is never negative.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.RangeReplaceableCollection.swift removeFirst index",
-    "digest": "35e38983c09f9d8a-5b48f95d1681ea34",
+    "digest": "35e38983c09f9d8a-c1ff8b0129851bf3",
     "claim": "safe",
     "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is from 0 up to the number of elements.",
     "writer": 9891
@@ -273,64 +245,36 @@
     "writer": 9891
   },
   {
-    "place": "Sources/Cardinal/Swift/Swift.Span.swift extracting index",
-    "digest": "d5be743b278b4ae1-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.Span.swift extracting index",
-    "digest": "9c701e2b1ed5c45d-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.Span.swift extracting index",
-    "digest": "7bbf446ef9ec188c-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.Span.swift extracting index",
-    "digest": "1282fe50344e1c31-c3720230aab2f2a8",
-    "claim": "safe",
-    "reason": "length comes from Int(clamping:) of an unsigned raw value, so it is from 0 to Int.max. The standard library asks only that it is not negative: past the count it gives all elements, or none of them where it drops.",
-    "writer": 9891
-  },
-  {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableBufferPointer.swift allocate precondition",
-    "digest": "a0ef7fa46bfc9a2d-c3720230aab2f2a8",
+    "digest": "a0ef7fa46bfc9a2d-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the bytes of the elements have to fit in an Int. The exit test 'an allocation of more bytes than Int holds stops' holds it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableBufferPointer.swift initialize call",
-    "digest": "671e245e217a194f-0ddb33c1e63f5fe7",
+    "digest": "671e245e217a194f-94c92887fa2f25ea",
     "claim": "precondition",
     "reason": "The condition belongs to init(unsafeUninitializedCapacity:initializingWith:), marked @unsafe: the closure writes how many elements it initialized, at most the capacity. The exit test 'initialized counts are checked on return and throw' holds it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableBufferPointer.swift initialize precondition",
-    "digest": "d038c98ad84ca5dd-0ddb33c1e63f5fe7",
+    "digest": "d038c98ad84ca5dd-94c92887fa2f25ea",
     "claim": "precondition",
     "reason": "The condition belongs to init(unsafeUninitializedCapacity:initializingWith:), marked @unsafe: a closure that writes a larger count than the capacity claims elements outside the buffer. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutablePointer.swift initialize precondition",
-    "digest": "f9f8893860f3de61-c3720230aab2f2a8",
+    "digest": "f9f8893860f3de61-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the two regions may not overlap, and the source holds as many initialized values as the count.",
     "writer": 9891
   },
   {
     "place": "Sources/Cardinal/Swift/Swift.UnsafeMutableRawBufferPointer.swift allocate unseen",
-    "digest": "dd3988e9f065957e-c3720230aab2f2a8",
+    "digest": "dd3988e9f065957e-d83f476f0463968f",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the alignment has to be a power of two. The exit test 'an allocation at an alignment that is no power of two stops' holds it.",
     "writer": 9891
