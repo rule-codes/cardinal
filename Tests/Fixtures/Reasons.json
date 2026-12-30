@@ -140,13 +140,6 @@
     "writer": 9891
   },
   {
-    "place": "Sources/Cardinal/Swift/Swift.BidirectionalCollection where Self is RangeReplaceableCollection.swift removeLast precondition",
-    "digest": "8598e8bf4fe74617-c1ff8b0129851bf3",
-    "claim": "safe",
-    "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is from 0 up to the number of elements.",
-    "writer": 9891
-  },
-  {
     "place": "Sources/Cardinal/Swift/Swift.Collection where Element is Equatable.swift distance index",
     "digest": "5fec613b85b811ba-74f56943659410e1",
     "claim": "safe",
@@ -207,27 +200,6 @@
     "digest": "fee976a4be7d0457-951afeeef7a4c2d4",
     "claim": "precondition",
     "reason": "The condition belongs to this declaration, which is marked @unsafe: the closure writes at most the capacity as its count. The exit test 'initialized counts are checked on return and throw' holds the first count past it.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.OutputSpan.swift removeLast precondition",
-    "digest": "70913c5cb0796c7d-c1ff8b0129851bf3",
-    "claim": "safe",
-    "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is never negative.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.OutputSpan.swift append precondition",
-    "digest": "1c7baca8b60f3b7d-c1ff8b0129851bf3",
-    "claim": "safe",
-    "reason": "The guard before it throws unless length <= freeCapacity, and length comes from Int(exactly:) of an unsigned count, so it is never negative.",
-    "writer": 9891
-  },
-  {
-    "place": "Sources/Cardinal/Swift/Swift.RangeReplaceableCollection.swift removeFirst index",
-    "digest": "35e38983c09f9d8a-c1ff8b0129851bf3",
-    "claim": "safe",
-    "reason": "The guard before it throws unless length <= count, and length comes from Int(exactly:) of an unsigned count, so it is from 0 up to the number of elements.",
     "writer": 9891
   },
   {
