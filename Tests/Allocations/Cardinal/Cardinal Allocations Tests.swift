@@ -61,6 +61,46 @@
         }
 
         @Test
+        func `adding exactly to a tagged magnitude`() {
+            Self.record(
+                "Property.exact(_: Base) where Base == Tagged<T, Magnitude::Magnitude<Cardinal>>, Tag == Addition",
+                expected: 0
+            ) {
+                do throws(Cardinal.Error) { Benchmark.consume(try Self.length.add.exact(Self.length)) } catch {}
+            }
+        }
+
+        @Test
+        func `adding with saturation to a tagged magnitude`() {
+            Self.record(
+                "Property.saturating(_: Base) where Base == Tagged<T, Magnitude::Magnitude<Cardinal>>, Tag == Addition",
+                expected: 0
+            ) {
+                Benchmark.consume(Self.length.add.saturating(Self.length))
+            }
+        }
+
+        @Test
+        func `subtracting exactly from a tagged magnitude`() {
+            Self.record(
+                "Property.exact(_: Base) where Base == Tagged<T, Magnitude::Magnitude<Cardinal>>, Tag == Subtraction",
+                expected: 0
+            ) {
+                do throws(Cardinal.Error) { Benchmark.consume(try Self.length.subtract.exact(Self.length)) } catch {}
+            }
+        }
+
+        @Test
+        func `subtracting with saturation from a tagged magnitude`() {
+            Self.record(
+                "Property.saturating(_: Base) where Base == Tagged<T, Magnitude::Magnitude<Cardinal>>, Tag == Subtraction",
+                expected: 0
+            ) {
+                Benchmark.consume(Self.length.subtract.saturating(Self.length))
+            }
+        }
+
+        @Test
         func `Property.callAsFunction(_: Base)`() {
             Self.record("Property.callAsFunction(_: Base)", expected: 0) {
                 do throws(Cardinal.Error) {
