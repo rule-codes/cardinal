@@ -5,7 +5,7 @@ import Testing
 enum `Storage limits Tests` {}
 
 extension `Storage limits Tests` {
-    @Suite(.serialized, .hang)
+    @Suite(.hang)
     struct `Storage counts must be representable before use` {
         @Test(
             arguments: [
