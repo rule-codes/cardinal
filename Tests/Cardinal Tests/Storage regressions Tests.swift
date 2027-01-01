@@ -1,4 +1,5 @@
 import Cardinal
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 private final class Deaths {
@@ -16,7 +17,7 @@ private enum ElementFailure: Swift.Error { case element }
 enum `Storage regressions Tests` {}
 
 extension `Storage regressions Tests` {
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Count adapters preserve storage and ownership boundaries` {
         @Test
         func `reserving asks for no room that no collection has`() {

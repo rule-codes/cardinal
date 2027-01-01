@@ -79,6 +79,7 @@ let package = Package(
                 .product(name: "Property", package: "property"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Carrier", package: "carrier"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Cardinal Tests"
         ),

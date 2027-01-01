@@ -1,10 +1,11 @@
 import Cardinal
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Storage limits Tests` {}
 
 extension `Storage limits Tests` {
-    @Suite(.serialized, .timeLimit(.minutes(1)))
+    @Suite(.serialized, .hang)
     struct `Storage counts must be representable before use` {
         @Test(
             arguments: [
