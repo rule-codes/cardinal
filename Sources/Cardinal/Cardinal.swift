@@ -84,6 +84,14 @@ extension Cardinal {
     }
 }
 
+extension Cardinal {
+
+    @inlinable
+    public init(counting elements: some Swift::Collection) {
+        self.init(UInt(elements.count))
+    }
+}
+
 extension Cardinal: Swift::CustomStringConvertible {
 
     public var description: String { rawValue.description }

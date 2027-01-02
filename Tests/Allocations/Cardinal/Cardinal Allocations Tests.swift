@@ -208,6 +208,17 @@
         }
 
         @Test
+        func `Cardinal.init(counting:)`() {
+            let elements = [1, 2, 3]
+            Self.record("Cardinal.init(counting:)", expected: 0) { Benchmark.consume(Cardinal(counting: elements)) }
+        }
+
+        @Test
+        func `Magnitude.init(_:)`() {
+            Self.record("Magnitude::Magnitude.init(_:)", expected: 0) { Benchmark.consume(Magnitude<Cardinal>(Self.word)) }
+        }
+
+        @Test
         func `Tagged::Tagged.init(_:)`() {
             Self.record("Tagged::Tagged.init(_:)", expected: 0) {
                 Benchmark.consume(Count(Self.word))

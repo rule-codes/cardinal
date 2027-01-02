@@ -24,3 +24,20 @@ func `magnitude arithmetic delegates while preserving the value role`() throws {
     #expect(maximum.add.saturating(three) == maximum)
     #expect(throws: Cardinal.Error.overflow) { try maximum.add.exact(three) }
 }
+
+@Test
+func `a magnitude is made from an unsigned integer`() {
+    let three: UInt = 3
+    #expect(Magnitude<Cardinal>(three) == Magnitude<Cardinal>(Cardinal(three)))
+    #expect(Magnitude<Cardinal>(UInt.max).value == Cardinal.max)
+    #expect(Magnitude<Cardinal>(UInt.zero) == .zero)
+}
+
+@Test
+func `a literal still makes a magnitude in every place that takes one`() {
+    let written: Magnitude<Cardinal> = 3
+    let wrapped = Magnitude<Cardinal>(3)
+    let implied: Magnitude<Cardinal> = .init(3)
+    #expect(written == wrapped)
+    #expect(written == implied)
+}

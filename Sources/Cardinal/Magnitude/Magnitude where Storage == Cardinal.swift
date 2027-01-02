@@ -14,6 +14,12 @@ extension Magnitude::Magnitude where Storage == Cardinal {
         }
     }
 
+    @_disfavoredOverload
+    @inlinable
+    public init(_ uint: UInt) {
+        self.init(Cardinal(uint))
+    }
+
     @inlinable
     public var add: Property<Addition, Self> { Property(self) }
 
